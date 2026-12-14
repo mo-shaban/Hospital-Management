@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_hospital_dashboard" model="ir.actions.client">
+        <field name="name">Hospital Dashboard</field>
+        <field name="tag">hospital_dashboard</field>
+    </record>
+
+    <menuitem id="menu_hospital_root" name="Hospital" sequence="40"
+              web_icon="hospital_management,static/description/icon.png"
+              groups="group_hospital_receptionist,group_hospital_lab,group_hospital_doctor"/>
+
+    <menuitem id="menu_hospital_dashboard" name="Dashboard" parent="menu_hospital_root"
+              action="action_hospital_dashboard" sequence="1"/>
+
+    <!-- Patients -->
+    <menuitem id="menu_hospital_patients_section" name="Patients" parent="menu_hospital_root" sequence="10"/>
+    <menuitem id="menu_hospital_patient" name="Patients" parent="menu_hospital_patients_section"
+              action="action_hospital_patient" sequence="10"/>
+    <menuitem id="menu_hospital_prescription" name="Prescriptions" parent="menu_hospital_patients_section"
+              action="action_hospital_prescription_line" sequence="20" groups="group_hospital_doctor"/>
+
+    <!-- Appointments -->
+    <menuitem id="menu_hospital_appointments_section" name="Appointments" parent="menu_hospital_root" sequence="20"
+              groups="group_hospital_receptionist,group_hospital_doctor"/>
+    <menuitem id="menu_hospital_waiting_room" name="Waiting Room" parent="menu_hospital_appointments_section"
+              action="action_hospital_waiting_room" sequence="10"/>
+    <menuitem id="menu_hospital_appointment" name="All Appointments" parent="menu_hospital_appointments_section"
+              action="action_hospital_appointment" sequence="20"/>
+    <menuitem id="menu_hospital_doctor_list" name="Doctors" parent="menu_hospital_appointments_section"
+              action="action_hospital_doctor" sequence="30"/>
+
+    <!-- Inpatients -->
+    <menuitem id="menu_hospital_inpatients_section" name="Inpatients" parent="menu_hospital_root" sequence="30"
+              groups="group_hospital_receptionist,group_hospital_doctor"/>
+    <menuitem id="menu_hospital_admission" name="Admissions" parent="menu_hospital_inpatients_section"
+              action="action_hospital_admission" sequence="10"/>
+    <menuitem id="menu_hospital_bed_board" name="Bed Board" parent="menu_hospital_inpatients_section"
+              action="action_hospital_bed_board" sequence="20"/>
+
+    <!-- Laboratory -->
+    <menuitem id="menu_hospital_lab_section" name="Laboratory" parent="menu_hospital_root" sequence="40"
+              groups="group_hospital_lab,group_hospital_doctor"/>
+    <menuitem id="menu_hospital_lab_request" name="Lab Requests" parent="menu_hospital_lab_section"
+              action="action_hospital_lab_request" sequence="10"/>
+    <menuitem id="menu_hospital_lab_test" name="Test Catalog" parent="menu_hospital_lab_section"
+              action="action_hospital_lab_test" sequence="20" groups="group_hospital_lab"/>
+
+    <!-- Reporting -->
+    <menuitem id="menu_hospital_reporting" name="Reporting" parent="menu_hospital_root" sequence="80"
+              groups="group_hospital_manager"/>
+    <menuitem id="menu_hospital_appointment_analysis" name="Appointments" parent="menu_hospital_reporting"
+              action="action_hospital_appointment_analysis" sequence="10"/>
+    <menuitem id="menu_hospital_admission_analysis" name="Admissions" parent="menu_hospital_reporting"
+              action="action_hospital_admission_analysis" sequence="20"/>
+    <menuitem id="menu_hospital_prescription_analysis" name="Prescriptions" parent="menu_hospital_reporting"
+              action="action_hospital_prescription_line" sequence="30"/>
+
+    <!-- Configuration -->
+    <menuitem id="menu_hospital_config" name="Configuration" parent="menu_hospital_root" sequence="90"
+              groups="group_hospital_manager"/>
+    <menuitem id="menu_hospital_config_doctor" name="Doctors" parent="menu_hospital_config"
+              action="action_hospital_doctor" sequence="10"/>
+    <menuitem id="menu_hospital_config_department" name="Departments" parent="menu_hospital_config"
+              action="action_hospital_department" sequence="20"/>
+    <menuitem id="menu_hospital_config_specialty" name="Specialties" parent="menu_hospital_config"
+              action="action_hospital_specialty" sequence="30"/>
+    <menuitem id="menu_hospital_config_ward" name="Wards and Beds" parent="menu_hospital_config"
+              action="action_hospital_ward" sequence="40"/>
+    <menuitem id="menu_hospital_config_medicine" name="Medicines" parent="menu_hospital_config"
+              action="action_hospital_medicine" sequence="50"/>
+    <menuitem id="menu_hospital_config_lab_test" name="Lab Tests" parent="menu_hospital_config"
+              action="action_hospital_lab_test" sequence="60"/>
+    <menuitem id="menu_hospital_config_allergy" name="Allergies" parent="menu_hospital_config"
+              action="action_hospital_allergy" sequence="70"/>
+    <menuitem id="menu_hospital_config_chronic" name="Chronic Diseases" parent="menu_hospital_config"
+              action="action_hospital_chronic_disease" sequence="80"/>
+</odoo>

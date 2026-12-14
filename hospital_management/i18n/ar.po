@@ -1,0 +1,2397 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# * hospital_management
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-14 19:08+0000\n"
+"PO-Revision-Date: 2026-12-14 19:08+0000\n"
+"Last-Translator: \n"
+"Language: ar\n"
+"Language-Team: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1)\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.9.1\n"
+
+#. module: hospital_management
+#. odoo-python
+#: code:addons/hospital_management/models/hospital_appointment.py
+#, python-format
+msgid "%(doctor)s already has appointment %(ref)s from %(start)s to %(stop)s."
+msgstr "لدى %(doctor)s موعد %(ref)s من %(start)s إلى %(stop)s."
+
+#. module: hospital_management
+#. odoo-python
+#: code:addons/hospital_management/models/hospital_appointment.py
+#, python-format
+msgid "%(patient)s already has appointment %(ref)s at that time."
+msgstr "لدى %(patient)s موعد %(ref)s في نفس الوقت."
+
+#. module: hospital_management
+#. odoo-python
+#: code:addons/hospital_management/models/hospital_admission.py
+#, python-format
+msgid "%(patient)s is already admitted (%(ref)s)."
+msgstr "المريض %(patient)s منوَّم بالفعل (%(ref)s)."
+
+#. module: hospital_management
+#. odoo-python
+#: code:addons/hospital_management/models/hospital_patient.py
+#, python-format
+msgid "%s days"
+msgstr "%s يوم"
+
+#. module: hospital_management
+#. odoo-python
+#: code:addons/hospital_management/models/hospital_patient.py
+#, python-format
+msgid "%s months"
+msgstr "%s شهر"
+
+#. module: hospital_management
+#. odoo-python
+#: code:addons/hospital_management/models/hospital_patient.py
+#, python-format
+msgid "%s years"
+msgstr "%s سنة"
+
+#. module: hospital_management
+#, python-format
+msgid "'Discharge Summary - %s' % object.name.replace('/', '-')"
+msgstr "'ملخص الخروج - %s' % object.name.replace('/', '-')"
+
+#. module: hospital_management
+#, python-format
+msgid "'Lab Results - %s' % object.name.replace('/', '-')"
+msgstr "'نتائج التحاليل - %s' % object.name.replace('/', '-')"
+
+#. module: hospital_management
+#, python-format
+msgid "'Prescription - %s' % object.name.replace('/', '-')"
+msgstr "'روشتة - %s' % object.name.replace('/', '-')"
+
+#. module: hospital_management
+msgid "3 times a day"
+msgstr "3 مرات يوميًا"
+
+#. module: hospital_management
+msgid "4 times a day"
+msgstr "4 مرات يوميًا"
+
+#. module: hospital_management
+msgid ""
+"<br/>\n"
+"                            <span>Date:</span>"
+msgstr ""
+"<br/>\n"
+"                            <span>التاريخ:</span>"
+
+#. module: hospital_management
+msgid ""
+"<div>\n"
+"    <p>Dear <t t-out=\"object.patient_id.name or ''\"/>,</p>\n"
+"    <p>\n"
+"        This is a reminder of your appointment with <strong t-out=\"object.doctor_id.name or ''\"/>\n"
+"        on <strong t-out=\"format_datetime(object.start, tz=object.patient_id.partner_id.tz, dt_format='medium')\"/>.\n"
+"    </p>\n"
+"    <p>If you cannot come, please let us know so that another patient can take your place.</p>\n"
+"    <p>Best regards,<br/><t t-out=\"user.company_id.name or ''\"/></p>\n"
+"</div>\n"
+"        "
+msgstr ""
+"<div>\n"
+"    <p>عزيزي/عزيزتي <t t-out=\"object.patient_id.name or ''\"/>,</p>\n"
+"    <p>\n"
+"        نذكّرك بموعدك مع <strong t-out=\"object.doctor_id.name or ''\"/>\n"
+"        يوم <strong t-out=\"format_datetime(object.start, tz=object.patient_id.partner_id.tz, dt_format='medium')\"/>.\n"
+"    </p>\n"
+"    <p>إذا لم تتمكن من الحضور، يرجى إبلاغنا ليستفيد مريض آخر من الموعد.</p>\n"
+"    <p>مع أطيب التحيات،<br/><t t-out=\"user.company_id.name or ''\"/></p>\n"
+"</div>\n"
+"        "
+
+#. module: hospital_management
+msgid ""
+"<div>\n"
+"    <p>Dear <t t-out=\"object.patient_id.name or ''\"/>,</p>\n"
+"    <p>Your appointment is confirmed:</p>\n"
+"    <ul>\n"
+"        <li>Date: <strong t-out=\"format_datetime(object.start, tz=object.patient_id.partner_id.tz, dt_format='medium')\"/></li>\n"
+"        <li>Doctor: <strong t-out=\"object.doctor_id.name or ''\"/></li>\n"
+"        <li t-if=\"object.department_id\">Department: <t t-out=\"object.department_id.name\"/></li>\n"
+"        <li>Reference: <t t-out=\"object.name\"/></li>\n"
+"    </ul>\n"
+"    <p>Please arrive 15 minutes early and bring your ID and insurance card.</p>\n"
+"    <p>Best regards,<br/><t t-out=\"user.company_id.name or ''\"/></p>\n"
+"</div>\n"
+"        "
+msgstr ""
+"<div>\n"
+"    <p>عزيزي/عزيزتي <t t-out=\"object.patient_id.name or ''\"/>,</p>\n"
+"    <p>تم تأكيد موعدك:</p>\n"
+"    <ul>\n"
+"        <li>التاريخ: <strong t-out=\"format_datetime(object.start, tz=object.patient_id.partner_id.tz, dt_format='medium')\"/></li>\n"
+"        <li>الطبيب: <strong t-out=\"object.doctor_id.name or ''\"/></li>\n"
+"        <li t-if=\"object.department_id\">القسم: <t t-out=\"object.department_id.name\"/></li>\n"
+"        <li>المرجع: <t t-out=\"object.name\"/></li>\n"
+"    </ul>\n"
+"    <p>يرجى الحضور قبل الموعد بـ 15 دقيقة وإحضار الهوية وبطاقة التأمين.</p>\n"
+"    <p>مع أطيب التحيات،<br/><t t-out=\"user.company_id.name or ''\"/></p>\n"
+"</div>\n"
+"        "
+
+#. module: hospital_management
+msgid "<i class=\"fa fa-bed fa-lg me-2\" title=\"Bed\"/>"
+msgstr "<i class=\"fa fa-bed fa-lg me-2\" title=\"سرير\"/>"
+
+#. module: hospital_management
+msgid "<i class=\"fa fa-bed me-1\" title=\"Bed\"/>"
+msgstr "<i class=\"fa fa-bed me-1\" title=\"سرير\"/>"
+
+#. module: hospital_management
+msgid "<i class=\"fa fa-clock-o\" title=\"Time\"/>"
+msgstr "<i class=\"fa fa-clock-o\" title=\"الوقت\"/>"
+
+#. module: hospital_management
+msgid "<i class=\"fa fa-download me-1\"/>Download"
+msgstr "<i class=\"fa fa-download me-1\"/>تحميل"
+
+#. module: hospital_management
+msgid "<i class=\"fa fa-hourglass-half\" title=\"Waiting since\"/>"
+msgstr "<i class=\"fa fa-hourglass-half\" title=\"في الانتظار منذ\"/>"
+
+#. module: hospital_management
+msgid "<i class=\"fa fa-phone me-1 text-primary\" title=\"Phone\"/>"
+msgstr "<i class=\"fa fa-phone me-1 text-primary\" title=\"الهاتف\"/>"
+
+#. module: hospital_management
+msgid "<i class=\"fa fa-plus me-1\"/>Book an Appointment"
+msgstr "<i class=\"fa fa-plus me-1\"/>احجز موعدًا"
+
+#. module: hospital_management
+msgid "<i class=\"fa fa-sign-in\" title=\"Since\"/>"
+msgstr "<i class=\"fa fa-sign-in\" title=\"منذ\"/>"
+
+#. module: hospital_management
+msgid "<i class=\"fa fa-user fa-3x opacity-50\" title=\"Patient\"/>"
+msgstr "<i class=\"fa fa-user fa-3x opacity-50\" title=\"مريض\"/>"
+
+#. module: hospital_management
+msgid "<i class=\"fa fa-user-md fa-3x opacity-50\" title=\"Doctor\"/>"
+msgstr "<i class=\"fa fa-user-md fa-3x opacity-50\" title=\"طبيب\"/>"
+
+#. module: hospital_management
+msgid "<i class=\"fa fa-user-md me-1\" title=\"Doctor\"/>"
+msgstr "<i class=\"fa fa-user-md me-1\" title=\"طبيب\"/>"
+
+#. module: hospital_management
+msgid "<option value=\"\">Choose a doctor...</option>"
+msgstr "<option value=\"\">اختر الطبيب...</option>"
+
+#. module: hospital_management
+msgid "<span class=\"mx-1\">·</span>"
+msgstr "<span class=\"mx-1\">·</span>"
+
+#. module: hospital_management
+msgid "<span>Patient History</span>"
+msgstr "<span>سجل المريض</span>"
+
+#. module: hospital_management
+msgid "<strong>Admission Date</strong>"
+msgstr "<strong>تاريخ الدخول</strong>"
+
+#. module: hospital_management
+msgid "<strong>Admission Type</strong>"
+msgstr "<strong>نوع الدخول</strong>"
+
+#. module: hospital_management
+msgid "<strong>Age:</strong>"
+msgstr "<strong>العمر:</strong>"
+
+#. module: hospital_management
+msgid "<strong>Allergies:</strong>"
+msgstr "<strong>الحساسية:</strong>"
+
+#. module: hospital_management
+msgid "<strong>Attending Doctor</strong>"
+msgstr "<strong>الطبيب المعالج</strong>"
+
+#. module: hospital_management
+msgid "<strong>Blood Type:</strong>"
+msgstr "<strong>فصيلة الدم:</strong>"
+
+#. module: hospital_management
+msgid "<strong>Condition at Discharge</strong>"
+msgstr "<strong>الحالة عند الخروج</strong>"
+
+#. module: hospital_management
+msgid "<strong>Date:</strong>"
+msgstr "<strong>التاريخ:</strong>"
+
+#. module: hospital_management
+msgid "<strong>Department:</strong>"
+msgstr "<strong>القسم:</strong>"
+
+#. module: hospital_management
+msgid "<strong>Department</strong>"
+msgstr "<strong>القسم</strong>"
+
+#. module: hospital_management
+msgid "<strong>Diagnosis:</strong>"
+msgstr "<strong>التشخيص:</strong>"
+
+#. module: hospital_management
+msgid "<strong>Discharge Date</strong>"
+msgstr "<strong>تاريخ الخروج</strong>"
+
+#. module: hospital_management
+msgid "<strong>Doctor:</strong>"
+msgstr "<strong>الطبيب:</strong>"
+
+#. module: hospital_management
+msgid "<strong>Lab Comment:</strong>"
+msgstr "<strong>ملاحظة المعمل:</strong>"
+
+#. module: hospital_management
+msgid "<strong>Length of Stay (days)</strong>"
+msgstr "<strong>مدة الإقامة (أيام)</strong>"
+
+#. module: hospital_management
+msgid "<strong>Next Visit:</strong>"
+msgstr "<strong>الزيارة القادمة:</strong>"
+
+#. module: hospital_management
+msgid "<strong>Next visit:</strong>"
+msgstr "<strong>الزيارة القادمة:</strong>"
+
+#. module: hospital_management
+msgid "<strong>Patient ID:</strong>"
+msgstr "<strong>رقم المريض:</strong>"
+
+#. module: hospital_management
+msgid "<strong>Patient:</strong>"
+msgstr "<strong>المريض:</strong>"
+
+#. module: hospital_management
+msgid "<strong>Reason for Visit:</strong>"
+msgstr "<strong>سبب الزيارة:</strong>"
+
+#. module: hospital_management
+msgid "<strong>Requested By:</strong>"
+msgstr "<strong>بطلب من:</strong>"
+
+#. module: hospital_management
+msgid "<strong>Ward / Bed</strong>"
+msgstr "<strong>العنبر / السرير</strong>"
+
+#. module: hospital_management
+msgid "A patient ID is given automatically. Allergies and chronic diseases are shown on every appointment."
+msgstr "يُعطى رقم المريض تلقائيًا. وتظهر الحساسية والأمراض المزمنة في كل موعد."
+
+#. module: hospital_management
+msgid "AB+"
+msgstr "AB+"
+
+#. module: hospital_management
+msgid "AB-"
+msgstr "AB-"
+
+#. module: hospital_management
+msgid "ALT (SGPT)"
+msgstr "إنزيم ALT (SGPT)"
+
+#. module: hospital_management
+msgid "Abnormal"
+msgstr "غير طبيعي"
+
+#. module: hospital_management
+#. odoo-javascript
+#: code:addons/hospital_management/static/src/dashboard/hospital_dashboard.js
+msgid "Abnormal Results"
+msgstr "نتائج غير طبيعية"
+
+#. module: hospital_management
+#. odoo-javascript
+#: code:addons/hospital_management/static/src/dashboard/hospital_dashboard.js
+msgid "Abnormal Results (7 days)"
+msgstr "نتائج غير طبيعية (7 أيام)"
+
+#. module: hospital_management
+#. odoo-python
+#: code:addons/hospital_management/models/hospital_lab.py
+#, python-format
+msgid "Abnormal lab results: %s"
+msgstr "نتائج تحاليل غير طبيعية: %s"
+
+#. module: hospital_management
+msgid "Access to patients, appointments, admissions and laboratory."
+msgstr "الوصول إلى المرضى والمواعيد والتنويم والمعمل."
+
+#. module: hospital_management
+msgid "Action Needed"
+msgstr "إجراء مطلوب"
+
+#. module: hospital_management
+msgid "Active"
+msgstr "نشط"
+
+#. module: hospital_management
+msgid "Activities"
+msgstr "الأنشطة"
+
+#. module: hospital_management
+msgid "Activity Exception Decoration"
+msgstr "زخرفة استثناء النشاط"
+
+#. module: hospital_management
+msgid "Activity State"
+msgstr "حالة النشاط"
+
+#. module: hospital_management
+msgid "Activity Type Icon"
+msgstr "أيقونة نوع النشاط"
+
+#. module: hospital_management
+#. odoo-python
+#: code:addons/hospital_management/models/hospital_lab.py
+msgid "Add at least one test to the request."
+msgstr "أضف تحليلًا واحدًا على الأقل إلى الطلب."
+
+#. module: hospital_management
+msgid "Add your doctors"
+msgstr "أضف أطباءك"
+
+#. module: hospital_management
+#. odoo-python
+#: code:addons/hospital_management/models/hospital_appointment.py
+msgid "Admission"
+msgstr "التنويم"
+
+#. module: hospital_management
+msgid "Admission Analysis"
+msgstr "تحليل التنويم"
+
+#. module: hospital_management
+msgid "Admission Count"
+msgstr "عدد مرات التنويم"
+
+#. module: hospital_management
+msgid "Admission Date"
+msgstr "تاريخ الدخول"
+
+#. module: hospital_management
+msgid "Admissions"
+msgstr "التنويم"
+
+#. module: hospital_management
+msgid "Admit"
+msgstr "تنويم"
+
+#. module: hospital_management
+msgid "Admit Patient"
+msgstr "تنويم المريض"
+
+#. module: hospital_management
+msgid "Admit a Patient"
+msgstr "تنويم مريض"
+
+#. module: hospital_management
+msgid "Admit a patient"
+msgstr "تنويم مريض"
+
+#. module: hospital_management
+msgid "Admitted"
+msgstr "منوَّم"
+
+#. module: hospital_management
+msgid "Admitted Since"
+msgstr "منوَّم منذ"
+
+#. module: hospital_management
+msgid "Age"
+msgstr "العمر"
+
+#. module: hospital_management
+msgid "Age (Years)"
+msgstr "العمر (بالسنوات)"
+
+#. module: hospital_management
+msgid "All Appointments"
+msgstr "كل المواعيد"
+
+#. module: hospital_management
+msgid "Allergies"
+msgstr "الحساسية"
+
+#. module: hospital_management
+msgid "Allergy"
+msgstr "حساسية"
+
+#. module: hospital_management
+msgid "Another patient already has this National ID."
+msgstr "يوجد مريض آخر بنفس رقم الهوية."
+
+#. module: hospital_management
+msgid "Appointment"
+msgstr "الموعد"
+
+#. module: hospital_management
+#. odoo-python
+#: code:addons/hospital_management/models/hospital_appointment.py
+#, python-format
+msgid "Appointment %(ref)s is %(state)s: this action is not possible."
+msgstr "حالة الموعد %(ref)s هي %(state)s: لا يمكن تنفيذ هذا الإجراء."
+
+#. module: hospital_management
+msgid "Appointment Analysis"
+msgstr "تحليل المواعيد"
+
+#. module: hospital_management
+msgid "Appointment Count"
+msgstr "عدد المواعيد"
+
+#. module: hospital_management
+msgid "Appointment Duration"
+msgstr "مدة الموعد"
+
+#. module: hospital_management
+#. odoo-python
+#: code:addons/hospital_management/controllers/portal.py
+msgid "Appointment requested from the patient portal."
+msgstr "تم طلب الموعد من بوابة المرضى."
+
+#. module: hospital_management
+msgid "Appointments"
+msgstr "المواعيد"
+
+#. module: hospital_management
+#. odoo-javascript
+#: code:addons/hospital_management/static/src/dashboard/hospital_dashboard.js
+msgid "Appointments Today"
+msgstr "مواعيد اليوم"
+
+#. module: hospital_management
+#. odoo-javascript
+#: code:addons/hospital_management/static/src/dashboard/hospital_dashboard.xml
+msgid "Appointments this Month by Department"
+msgstr "مواعيد هذا الشهر حسب القسم"
+
+#. module: hospital_management
+msgid "Archived"
+msgstr "مؤرشف"
+
+#. module: hospital_management
+msgid "Aspirin"
+msgstr "الأسبرين"
+
+#. module: hospital_management
+msgid "Asthma"
+msgstr "الربو"
+
+#. module: hospital_management
+msgid "At bedtime"
+msgstr "قبل النوم"
+
+#. module: hospital_management
+msgid "Attachment Count"
+msgstr "عدد المرفقات"
+
+#. module: hospital_management
+msgid "Attending Doctor"
+msgstr "الطبيب المعالج"
+
+#. module: hospital_management
+msgid "Available"
+msgstr "متاح"
+
+#. module: hospital_management
+#. odoo-javascript
+#: code:addons/hospital_management/static/src/dashboard/hospital_dashboard.js
+msgid "Average Wait (min)"
+msgstr "متوسط الانتظار (دقيقة)"
+
+#. module: hospital_management
+msgid "BMI"
+msgstr "مؤشر كتلة الجسم"
+
+#. module: hospital_management
+msgid "BMI Category"
+msgstr "تصنيف مؤشر كتلة الجسم"
+
+#. module: hospital_management
+msgid "BP Diastolic (mmHg)"
+msgstr "الضغط الانبساطي (ملم زئبق)"
+
+#. module: hospital_management
+msgid "BP Systolic (mmHg)"
+msgstr "الضغط الانقباضي (ملم زئبق)"
+
+#. module: hospital_management
+msgid "Bed"
+msgstr "السرير"
+
+#. module: hospital_management
+#. odoo-python
+#: code:addons/hospital_management/models/hospital_admission.py
+#, python-format
+msgid "Bed %(bed)s is already occupied by %(patient)s."
+msgstr "السرير %(bed)s مشغول بالفعل بالمريض %(patient)s."
+
+#. module: hospital_management
+#. odoo-python
+#: code:addons/hospital_management/models/hospital_admission.py
+#, python-format
+msgid "Bed %s is out of service."
+msgstr "السرير %s خارج الخدمة."
+
+#. module: hospital_management
+#. odoo-javascript
+#: code:addons/hospital_management/static/src/dashboard/hospital_dashboard.xml
+msgid "Bed Board"
+msgstr "لوحة الأسرّة"
+
+#. module: hospital_management
+#. odoo-javascript
+#: code:addons/hospital_management/static/src/dashboard/hospital_dashboard.xml
+msgid "Bed Occupancy"
+msgstr "إشغال الأسرّة"
+
+#. module: hospital_management
+msgid "Bed names must be unique within a ward."
+msgstr "يجب ألا يتكرر اسم السرير داخل العنبر."
+
+#. module: hospital_management
+msgid "Beds"
+msgstr "الأسرّة"
+
+#. module: hospital_management
+msgid "Biochemistry"
+msgstr "الكيمياء الحيوية"
+
+#. module: hospital_management
+msgid "Blood"
+msgstr "دم"
+
+#. module: hospital_management
+msgid "Blood Type"
+msgstr "فصيلة الدم"
+
+#. module: hospital_management
+msgid "Book Appointment"
+msgstr "حجز موعد"
+
+#. module: hospital_management
+msgid "Book Follow-up"
+msgstr "حجز متابعة"
+
+#. module: hospital_management
+msgid "Book a visit, follow your appointments and download your prescriptions"
+msgstr "احجز زيارة وتابع مواعيدك وحمّل روشتاتك"
+
+#. module: hospital_management
+msgid "Book an Appointment"
+msgstr "احجز موعدًا"
+
+#. module: hospital_management
+msgid "Book the first appointment"
+msgstr "احجز أول موعد"
+
+#. module: hospital_management
+msgid "Bookable Online"
+msgstr "متاح للحجز أونلاين"
+
+#. module: hospital_management
+msgid "Brand Name"
+msgstr "الاسم التجاري"
+
+#. module: hospital_management
+msgid "C-Reactive Protein"
+msgstr "البروتين التفاعلي C"
+
+#. module: hospital_management
+msgid "COVID-19 Rapid Antigen"
+msgstr "اختبار كوفيد-19 السريع"
+
+#. module: hospital_management
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: hospital_management
+msgid "Cancelled"
+msgstr "ملغي"
+
+#. module: hospital_management
+msgid "Capsule"
+msgstr "كبسولة"
+
+#. module: hospital_management
+msgid "Cardiology"
+msgstr "أمراض القلب"
+
+#. module: hospital_management
+msgid "Category"
+msgstr "الفئة"
+
+#. module: hospital_management
+msgid "Check In"
+msgstr "تسجيل الحضور"
+
+#. module: hospital_management
+msgid "Check-up"
+msgstr "كشف دوري"
+
+#. module: hospital_management
+msgid "Checked In"
+msgstr "حضر"
+
+#. module: hospital_management
+msgid "Checked In At"
+msgstr "وقت الحضور"
+
+#. module: hospital_management
+msgid "Chief Complaint"
+msgstr "الشكوى الرئيسية"
+
+#. module: hospital_management
+#. odoo-python
+#: code:addons/hospital_management/models/hospital_admission.py
+#, python-format
+msgid "Choose a bed for %s before admitting the patient."
+msgstr "اختر سريرًا للمريض %s قبل التنويم."
+
+#. module: hospital_management
+msgid "Choose a doctor and a time. Our team will confirm your appointment by email."
+msgstr "اختر الطبيب والوقت، وسيؤكد فريقنا موعدك عبر البريد الإلكتروني."
+
+#. module: hospital_management
+msgid "Choose a free bed: it becomes occupied on admission and free again on discharge."
+msgstr "اختر سريرًا متاحًا: يصبح مشغولًا عند التنويم ومتاحًا مرة أخرى عند الخروج."
+
+#. module: hospital_management
+msgid "Chronic Disease"
+msgstr "مرض مزمن"
+
+#. module: hospital_management
+msgid "Chronic Diseases"
+msgstr "الأمراض المزمنة"
+
+#. module: hospital_management
+msgid "Chronic Kidney Disease"
+msgstr "مرض الكلى المزمن"
+
+#. module: hospital_management
+msgid "Chronic Patients"
+msgstr "مرضى الأمراض المزمنة"
+
+#. module: hospital_management
+msgid "Clinical Information"
+msgstr "معلومات سريرية"
+
+#. module: hospital_management
+msgid "Clinical Notes"
+msgstr "الملاحظات السريرية"
+
+#. module: hospital_management
+msgid "Clinical information for the laboratory..."
+msgstr "معلومات سريرية للمعمل..."
+
+#. module: hospital_management
+msgid "Code"
+msgstr "الرمز"
+
+#. module: hospital_management
+msgid "Color"
+msgstr "اللون"
+
+#. module: hospital_management
+msgid "Comment of the laboratory..."
+msgstr "ملاحظة المعمل..."
+
+#. module: hospital_management
+msgid "Condition at Discharge"
+msgstr "الحالة عند الخروج"
+
+#. module: hospital_management
+msgid "Configuration"
+msgstr "الإعدادات"
+
+#. module: hospital_management
+msgid "Confirm"
+msgstr "تأكيد"
+
+#. module: hospital_management
+msgid "Confirmed"
+msgstr "مؤكد"
+
+#. module: hospital_management
+msgid "Consultation"
+msgstr "كشف"
+
+#. module: hospital_management
+msgid "Consultation Fee"
+msgstr "سعر الكشف"
+
+#. module: hospital_management
+msgid "Consultation Started"
+msgstr "بداية الكشف"
+
+#. module: hospital_management
+msgid "Contact"
+msgstr "جهة الاتصال"
+
+#. module: hospital_management
+msgid "Contact used for emails and for the patient portal. Created automatically."
+msgstr "جهة الاتصال المستخدمة للبريد الإلكتروني وبوابة المرضى، وتُنشأ تلقائيًا."
+
+#. module: hospital_management
+msgid "Contraindications, interactions..."
+msgstr "موانع الاستعمال، التداخلات الدوائية..."
+
+#. module: hospital_management
+msgid "Coronary Artery Disease"
+msgstr "مرض الشريان التاجي"
+
+#. module: hospital_management
+msgid "Course in hospital, procedures, final diagnosis..."
+msgstr "مسار الحالة في المستشفى، الإجراءات، التشخيص النهائي..."
+
+#. module: hospital_management
+msgid "Cream / Ointment"
+msgstr "كريم / مرهم"
+
+#. module: hospital_management
+msgid "Create your wards and beds"
+msgstr "أنشئ العنابر والأسرّة"
+
+#. module: hospital_management
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: hospital_management
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: hospital_management
+msgid "Creatinine"
+msgstr "الكرياتينين"
+
+#. module: hospital_management
+msgid "Currency"
+msgstr "العملة"
+
+#. module: hospital_management
+msgid "Current Admission"
+msgstr "التنويم الحالي"
+
+#. module: hospital_management
+msgid "Current Patient"
+msgstr "المريض الحالي"
+
+#. module: hospital_management
+msgid "Currently Admitted"
+msgstr "المنوَّمون حاليًا"
+
+#. module: hospital_management
+msgid "Dashboard"
+msgstr "لوحة المعلومات"
+
+#. module: hospital_management
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: hospital_management
+msgid "Date of Birth"
+msgstr "تاريخ الميلاد"
+
+#. module: hospital_management
+msgid "Day"
+msgstr "اليوم"
+
+#. module: hospital_management
+msgid "Days"
+msgstr "الأيام"
+
+#. module: hospital_management
+msgid "Deceased"
+msgstr "متوفى"
+
+#. module: hospital_management
+msgid "Default Dose"
+msgstr "الجرعة الافتراضية"
+
+#. module: hospital_management
+msgid "Default Route"
+msgstr "طريقة الإعطاء الافتراضية"
+
+#. module: hospital_management
+msgid "Default length of an appointment with this doctor, in hours."
+msgstr "المدة الافتراضية للموعد مع هذا الطبيب، بالساعات."
+
+#. module: hospital_management
+msgid "Department"
+msgstr "القسم"
+
+#. module: hospital_management
+msgid "Departments"
+msgstr "الأقسام"
+
+#. module: hospital_management
+msgid "Description"
+msgstr "الوصف"
+
+#. module: hospital_management
+msgid "Diagnosis"
+msgstr "التشخيص"
+
+#. module: hospital_management
+msgid "Discharge"
+msgstr "الخروج"
+
+#. module: hospital_management
+msgid "Discharge Date"
+msgstr "تاريخ الخروج"
+
+#. module: hospital_management
+msgid "Discharge Instructions"
+msgstr "تعليمات الخروج"
+
+#. module: hospital_management
+#. odoo-python
+#: code:addons/hospital_management/models/hospital_admission.py
+msgid "Discharge Patient"
+msgstr "خروج المريض"
+
+#. module: hospital_management
+msgid "Discharge Summary"
+msgstr "ملخص الخروج"
+
+#. module: hospital_management
+msgid "Discharged"
+msgstr "خرج"
+
+#. module: hospital_management
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: hospital_management
+msgid "Divorced"
+msgstr "مطلق"
+
+#. module: hospital_management
+msgid "Doctor"
+msgstr "الطبيب"
+
+#. module: hospital_management
+msgid "Doctor Count"
+msgstr "عدد الأطباء"
+
+#. module: hospital_management
+msgid "Doctor's Signature"
+msgstr "توقيع الطبيب"
+
+#. module: hospital_management
+msgid "Doctors"
+msgstr "الأطباء"
+
+#. module: hospital_management
+msgid "Doctors request tests from an appointment or an admission; results outside the normal range are flagged."
+msgstr "يطلب الأطباء التحاليل من الموعد أو التنويم، وتُميَّز النتائج الخارجة عن المعدل الطبيعي."
+
+#. module: hospital_management
+msgid "Done"
+msgstr "تم"
+
+#. module: hospital_management
+msgid "Dose"
+msgstr "الجرعة"
+
+#. module: hospital_management
+msgid "Double bookings of a doctor or a patient are blocked automatically."
+msgstr "يُمنع الحجز المزدوج للطبيب أو المريض تلقائيًا."
+
+#. module: hospital_management
+msgid "Download the results of your lab tests"
+msgstr "حمّل نتائج تحاليلك"
+
+#. module: hospital_management
+msgid "Draft"
+msgstr "مسودة"
+
+#. module: hospital_management
+msgid "Drops"
+msgstr "قطرة"
+
+#. module: hospital_management
+msgid "Duration"
+msgstr "المدة"
+
+#. module: hospital_management
+msgid "Dust"
+msgstr "الغبار"
+
+#. module: hospital_management
+msgid "Email"
+msgstr "البريد الإلكتروني"
+
+#. module: hospital_management
+msgid "Emergency"
+msgstr "طوارئ"
+
+#. module: hospital_management
+msgid "Emergency Contact"
+msgstr "جهة اتصال الطوارئ"
+
+#. module: hospital_management
+msgid "Emergency Medicine"
+msgstr "طب الطوارئ"
+
+#. module: hospital_management
+msgid "Emergency Phone"
+msgstr "هاتف الطوارئ"
+
+#. module: hospital_management
+msgid "End"
+msgstr "النهاية"
+
+#. module: hospital_management
+#. odoo-python
+#: code:addons/hospital_management/models/hospital_lab.py
+#, python-format
+msgid "Enter a result for every test before validating %(ref)s (missing: %(tests)s)."
+msgstr "أدخل نتيجة لكل تحليل قبل اعتماد %(ref)s (الناقص: %(tests)s)."
+
+#. module: hospital_management
+msgid "Examination Findings"
+msgstr "نتائج الفحص"
+
+#. module: hospital_management
+msgid "Expected Discharge"
+msgstr "الخروج المتوقع"
+
+#. module: hospital_management
+msgid "Eye / Ear Drops"
+msgstr "قطرة عين / أذن"
+
+#. module: hospital_management
+msgid "Fasting Blood Glucose"
+msgstr "سكر صائم"
+
+#. module: hospital_management
+msgid "Female"
+msgstr "أنثى"
+
+#. module: hospital_management
+msgid "Findings of the physical examination"
+msgstr "نتائج الفحص الإكلينيكي"
+
+#. module: hospital_management
+msgid "Finish"
+msgstr "إنهاء"
+
+#. module: hospital_management
+msgid "Finished At"
+msgstr "وقت الانتهاء"
+
+#. module: hospital_management
+msgid "Flag"
+msgstr "المؤشر"
+
+#. module: hospital_management
+msgid "Floor"
+msgstr "الطابق"
+
+#. module: hospital_management
+msgid "Follow-up"
+msgstr "متابعة"
+
+#. module: hospital_management
+#. odoo-python
+#: code:addons/hospital_management/models/hospital_appointment.py
+msgid "Follow-up Appointment"
+msgstr "موعد متابعة"
+
+#. module: hospital_management
+msgid "Follow-up Of"
+msgstr "متابعة للموعد"
+
+#. module: hospital_management
+msgid "Followers"
+msgstr "المتابعون"
+
+#. module: hospital_management
+msgid "Followers (Partners)"
+msgstr "المتابعون (الشركاء)"
+
+#. module: hospital_management
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "أيقونة Font Awesome مثل fa-tasks"
+
+#. module: hospital_management
+msgid "For qualitative tests, e.g. Negative. Used when there is no numeric range."
+msgstr "للتحاليل الوصفية، مثل: سلبي. يُستخدم عند عدم وجود معدل رقمي."
+
+#. module: hospital_management
+msgid "Form"
+msgstr "الشكل الدوائي"
+
+#. module: hospital_management
+#. odoo-javascript
+#: code:addons/hospital_management/static/src/dashboard/hospital_dashboard.js
+msgid "Free Beds"
+msgstr "أسرّة متاحة"
+
+#. module: hospital_management
+msgid "Frequency"
+msgstr "التكرار"
+
+#. module: hospital_management
+msgid "From Appointment"
+msgstr "من الموعد"
+
+#. module: hospital_management
+msgid "Gender"
+msgstr "النوع"
+
+#. module: hospital_management
+msgid "General"
+msgstr "عام"
+
+#. module: hospital_management
+msgid "General Ward A"
+msgstr "العنبر العام أ"
+
+#. module: hospital_management
+msgid "Generic Name"
+msgstr "الاسم العلمي"
+
+#. module: hospital_management
+msgid "Group By"
+msgstr "تجميع حسب"
+
+#. module: hospital_management
+msgid "Has Message"
+msgstr "يحتوي على رسالة"
+
+#. module: hospital_management
+msgid "HbA1c"
+msgstr "السكر التراكمي HbA1c"
+
+#. module: hospital_management
+msgid "Head of Department"
+msgstr "رئيس القسم"
+
+#. module: hospital_management
+msgid "Height (cm)"
+msgstr "الطول (سم)"
+
+#. module: hospital_management
+msgid "Hematology"
+msgstr "أمراض الدم"
+
+#. module: hospital_management
+msgid "Hemoglobin"
+msgstr "الهيموجلوبين"
+
+#. module: hospital_management
+msgid "High"
+msgstr "مرتفع"
+
+#. module: hospital_management
+msgid "History"
+msgstr "السجل"
+
+#. module: hospital_management
+msgid "Hormones"
+msgstr "الهرمونات"
+
+#. module: hospital_management
+msgid "Hospital"
+msgstr "المستشفى"
+
+#. module: hospital_management
+#. odoo-javascript
+#: code:addons/hospital_management/static/src/dashboard/hospital_dashboard.xml
+msgid "Hospital Dashboard"
+msgstr "لوحة معلومات المستشفى"
+
+#. module: hospital_management
+msgid "Hospital Department"
+msgstr "قسم المستشفى"
+
+#. module: hospital_management
+msgid "Hospital: Appointment Confirmed"
+msgstr "المستشفى: تأكيد الموعد"
+
+#. module: hospital_management
+msgid "Hospital: Appointment Reminder"
+msgstr "المستشفى: تذكير بالموعد"
+
+#. module: hospital_management
+msgid "Hospital: Appointment Reminders"
+msgstr "المستشفى: تذكيرات المواعيد"
+
+#. module: hospital_management
+msgid "Hypertension"
+msgstr "ارتفاع ضغط الدم"
+
+#. module: hospital_management
+msgid "Hypothyroidism"
+msgstr "قصور الغدة الدرقية"
+
+#. module: hospital_management
+msgid "ID"
+msgstr "المعرف"
+
+#. module: hospital_management
+msgid "Icon"
+msgstr "الأيقونة"
+
+#. module: hospital_management
+msgid "Icon to indicate an exception activity."
+msgstr "أيقونة تشير إلى نشاط استثنائي."
+
+#. module: hospital_management
+msgid "If checked, new messages require your attention."
+msgstr "إذا كان محددًا، فهناك رسائل جديدة تحتاج انتباهك."
+
+#. module: hospital_management
+msgid "If checked, some messages have a delivery error."
+msgstr "إذا كان محددًا، فهناك رسائل بها خطأ في التسليم."
+
+#. module: hospital_management
+msgid "Image"
+msgstr "الصورة"
+
+#. module: hospital_management
+msgid "Image 1024"
+msgstr "صورة 1024"
+
+#. module: hospital_management
+msgid "Image 128"
+msgstr "صورة 128"
+
+#. module: hospital_management
+msgid "Image 256"
+msgstr "صورة 256"
+
+#. module: hospital_management
+msgid "Image 512"
+msgstr "صورة 512"
+
+#. module: hospital_management
+msgid "Immunology"
+msgstr "المناعة"
+
+#. module: hospital_management
+msgid "Improved"
+msgstr "تحسّن"
+
+#. module: hospital_management
+msgid "In Consultation"
+msgstr "في الكشف"
+
+#. module: hospital_management
+#. odoo-javascript
+#: code:addons/hospital_management/static/src/dashboard/hospital_dashboard.js
+msgid "In the Waiting Room"
+msgstr "في غرفة الانتظار"
+
+#. module: hospital_management
+msgid "Inhaled"
+msgstr "استنشاق"
+
+#. module: hospital_management
+msgid "Inhaler"
+msgstr "بخاخ"
+
+#. module: hospital_management
+msgid "Injection"
+msgstr "حقنة"
+
+#. module: hospital_management
+msgid "Inpatient Admission"
+msgstr "تنويم داخلي"
+
+#. module: hospital_management
+#. odoo-javascript
+#: code:addons/hospital_management/static/src/dashboard/hospital_dashboard.js
+msgid "Inpatients"
+msgstr "المرضى المنوَّمون"
+
+#. module: hospital_management
+msgid "Instructions"
+msgstr "التعليمات"
+
+#. module: hospital_management
+msgid "Insurance"
+msgstr "التأمين"
+
+#. module: hospital_management
+msgid "Insurance Company"
+msgstr "شركة التأمين"
+
+#. module: hospital_management
+msgid "Insurance Expiry"
+msgstr "انتهاء التأمين"
+
+#. module: hospital_management
+msgid "Insurance Number"
+msgstr "رقم التأمين"
+
+#. module: hospital_management
+msgid "Intensive Care (ICU)"
+msgstr "العناية المركزة (ICU)"
+
+#. module: hospital_management
+msgid "Intensive Care Unit"
+msgstr "وحدة العناية المركزة"
+
+#. module: hospital_management
+msgid "Internal Medicine"
+msgstr "الباطنة"
+
+#. module: hospital_management
+msgid "Intramuscular (IM)"
+msgstr "في العضل (IM)"
+
+#. module: hospital_management
+msgid "Intravenous (IV)"
+msgstr "في الوريد (IV)"
+
+#. module: hospital_management
+msgid "Is Follower"
+msgstr "متابع"
+
+#. module: hospital_management
+msgid "Lab Comment"
+msgstr "ملاحظة المعمل"
+
+#. module: hospital_management
+#. odoo-python
+#: code:addons/hospital_management/models/hospital_admission.py
+#: code:addons/hospital_management/models/hospital_appointment.py
+msgid "Lab Request"
+msgstr "طلب تحليل"
+
+#. module: hospital_management
+msgid "Lab Request Count"
+msgstr "عدد طلبات التحاليل"
+
+#. module: hospital_management
+msgid "Lab Requests"
+msgstr "طلبات التحاليل"
+
+#. module: hospital_management
+msgid "Lab Results"
+msgstr "نتائج التحاليل"
+
+#. module: hospital_management
+msgid "Lab Technician"
+msgstr "فني المعمل"
+
+#. module: hospital_management
+msgid "Lab Test"
+msgstr "تحليل"
+
+#. module: hospital_management
+msgid "Lab Test Result"
+msgstr "نتيجة التحليل"
+
+#. module: hospital_management
+msgid "Lab Tests"
+msgstr "التحاليل"
+
+#. module: hospital_management
+#. odoo-javascript
+#: code:addons/hospital_management/static/src/dashboard/hospital_dashboard.js
+msgid "Lab Tests to Process"
+msgstr "تحاليل قيد التنفيذ"
+
+#. module: hospital_management
+#. odoo-python
+#: code:addons/hospital_management/models/hospital_lab.py
+#, python-format
+msgid "Lab results ready: %s"
+msgstr "نتائج التحاليل جاهزة: %s"
+
+#. module: hospital_management
+msgid "Laboratory"
+msgstr "المعمل"
+
+#. module: hospital_management
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: hospital_management
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: hospital_management
+msgid "Last Visit"
+msgstr "آخر زيارة"
+
+#. module: hospital_management
+msgid "Latex"
+msgstr "اللاتكس"
+
+#. module: hospital_management
+msgid "Left Against Medical Advice"
+msgstr "خرج على مسؤوليته"
+
+#. module: hospital_management
+msgid "Length of Stay (days)"
+msgstr "مدة الإقامة (أيام)"
+
+#. module: hospital_management
+msgid "License Number"
+msgstr "رقم الترخيص"
+
+#. module: hospital_management
+msgid "Link each doctor to an Odoo user with the Doctor role: they will see their own patients only."
+msgstr "اربط كل طبيب بمستخدم في أودو له دور طبيب: سيرى مرضاه فقط."
+
+#. module: hospital_management
+msgid "Low"
+msgstr "منخفض"
+
+#. module: hospital_management
+msgid "Male"
+msgstr "ذكر"
+
+#. module: hospital_management
+msgid "Manager"
+msgstr "مدير"
+
+#. module: hospital_management
+msgid "Marital Status"
+msgstr "الحالة الاجتماعية"
+
+#. module: hospital_management
+msgid "Married"
+msgstr "متزوج"
+
+#. module: hospital_management
+msgid "Maternity"
+msgstr "الولادة"
+
+#. module: hospital_management
+msgid "Maternity Ward"
+msgstr "عنبر الولادة"
+
+#. module: hospital_management
+msgid "Medical Information"
+msgstr "المعلومات الطبية"
+
+#. module: hospital_management
+msgid "Medical Notes"
+msgstr "ملاحظات طبية"
+
+#. module: hospital_management
+msgid "Medical Specialty"
+msgstr "التخصص الطبي"
+
+#. module: hospital_management
+msgid "Medication History"
+msgstr "السجل الدوائي"
+
+#. module: hospital_management
+msgid "Medication, diet, activity, follow-up visit..."
+msgstr "الأدوية، النظام الغذائي، النشاط، موعد المتابعة..."
+
+#. module: hospital_management
+msgid "Medicine"
+msgstr "الدواء"
+
+#. module: hospital_management
+msgid "Medicines"
+msgstr "الأدوية"
+
+#. module: hospital_management
+msgid "Message Delivery error"
+msgstr "خطأ في تسليم الرسالة"
+
+#. module: hospital_management
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: hospital_management
+msgid "Microbiology"
+msgstr "الميكروبيولوجي"
+
+#. module: hospital_management
+msgid "My Activity Deadline"
+msgstr "موعد نشاطي النهائي"
+
+#. module: hospital_management
+msgid "My Appointments"
+msgstr "مواعيدي"
+
+#. module: hospital_management
+msgid "My Patients"
+msgstr "مرضاي"
+
+#. module: hospital_management
+msgid "My Prescriptions"
+msgstr "روشتاتي"
+
+#. module: hospital_management
+msgid "My Requests"
+msgstr "طلباتي"
+
+#. module: hospital_management
+msgid "Name"
+msgstr "الاسم"
+
+#. module: hospital_management
+msgid "National ID / Iqama"
+msgstr "رقم الهوية / الإقامة"
+
+#. module: hospital_management
+msgid "Nationality"
+msgstr "الجنسية"
+
+#. module: hospital_management
+#. odoo-python
+#: code:addons/hospital_management/models/hospital_admission.py
+#: code:addons/hospital_management/models/hospital_appointment.py
+#: code:addons/hospital_management/models/hospital_lab.py
+msgid "New"
+msgstr "جديد"
+
+#. module: hospital_management
+#. odoo-python
+#: code:addons/hospital_management/models/hospital_patient.py
+msgid "New Appointment"
+msgstr "موعد جديد"
+
+#. module: hospital_management
+msgid "Next Activity Deadline"
+msgstr "الموعد النهائي للنشاط التالي"
+
+#. module: hospital_management
+msgid "Next Activity Summary"
+msgstr "ملخص النشاط التالي"
+
+#. module: hospital_management
+msgid "Next Activity Type"
+msgstr "نوع النشاط التالي"
+
+#. module: hospital_management
+msgid "Next Visit"
+msgstr "الزيارة القادمة"
+
+#. module: hospital_management
+#. odoo-python
+#: code:addons/hospital_management/models/hospital_appointment.py
+msgid "No Department"
+msgstr "بدون قسم"
+
+#. module: hospital_management
+msgid "No Show"
+msgstr "لم يحضر"
+
+#. module: hospital_management
+#. odoo-javascript
+#: code:addons/hospital_management/static/src/dashboard/hospital_dashboard.xml
+msgid "No appointment this month."
+msgstr "لا توجد مواعيد هذا الشهر."
+
+#. module: hospital_management
+msgid "No appointment today"
+msgstr "لا توجد مواعيد اليوم"
+
+#. module: hospital_management
+#. odoo-javascript
+#: code:addons/hospital_management/static/src/dashboard/hospital_dashboard.xml
+msgid "No appointment today."
+msgstr "لا توجد مواعيد اليوم."
+
+#. module: hospital_management
+msgid "No lab request yet"
+msgstr "لا توجد طلبات تحاليل بعد"
+
+#. module: hospital_management
+msgid "No prescription yet"
+msgstr "لا توجد روشتات بعد"
+
+#. module: hospital_management
+msgid "Normal"
+msgstr "طبيعي"
+
+#. module: hospital_management
+msgid "Normal Max"
+msgstr "الحد الأقصى الطبيعي"
+
+#. module: hospital_management
+msgid "Normal Min"
+msgstr "الحد الأدنى الطبيعي"
+
+#. module: hospital_management
+msgid "Normal Range"
+msgstr "المعدل الطبيعي"
+
+#. module: hospital_management
+msgid "Normal Value"
+msgstr "القيمة الطبيعية"
+
+#. module: hospital_management
+msgid "Not Cancelled"
+msgstr "غير ملغي"
+
+#. module: hospital_management
+msgid "Notes"
+msgstr "ملاحظات"
+
+#. module: hospital_management
+msgid "Number of Actions"
+msgstr "عدد الإجراءات"
+
+#. module: hospital_management
+msgid "Number of Beds"
+msgstr "عدد الأسرّة"
+
+#. module: hospital_management
+msgid "Number of errors"
+msgstr "عدد الأخطاء"
+
+#. module: hospital_management
+msgid "Number of messages requiring action"
+msgstr "عدد الرسائل التي تتطلب إجراءً"
+
+#. module: hospital_management
+msgid "Number of messages with delivery error"
+msgstr "عدد الرسائل التي بها خطأ في التسليم"
+
+#. module: hospital_management
+msgid "Obese"
+msgstr "سمنة"
+
+#. module: hospital_management
+msgid "Obstetrics and Gynecology"
+msgstr "النساء والتوليد"
+
+#. module: hospital_management
+msgid "Occupancy (%)"
+msgstr "نسبة الإشغال (%)"
+
+#. module: hospital_management
+msgid "Occupied"
+msgstr "مشغول"
+
+#. module: hospital_management
+msgid "Odoo login of the doctor. Doctors only see their own appointments, admissions and lab requests."
+msgstr "حساب الطبيب في أودو. يرى الأطباء مواعيدهم وحالات تنويمهم وطلبات تحاليلهم فقط."
+
+#. module: hospital_management
+msgid "Once a day"
+msgstr "مرة يوميًا"
+
+#. module: hospital_management
+#. odoo-python
+#: code:addons/hospital_management/models/hospital_admission.py
+#: code:addons/hospital_management/wizard/hospital_admission_discharge.py
+msgid "Only admitted patients can be discharged."
+msgstr "لا يمكن إخراج إلا المرضى المنوَّمين."
+
+#. module: hospital_management
+#. odoo-python
+#: code:addons/hospital_management/models/hospital_admission.py
+msgid "Only cancelled admissions can be reset to draft."
+msgstr "لا يمكن إرجاع إلا التنويم الملغي إلى مسودة."
+
+#. module: hospital_management
+#. odoo-python
+#: code:addons/hospital_management/models/hospital_admission.py
+msgid "Only draft admissions can be admitted."
+msgstr "لا يمكن تنويم إلا الطلبات في حالة مسودة."
+
+#. module: hospital_management
+#. odoo-python
+#: code:addons/hospital_management/models/hospital_admission.py
+msgid "Only draft admissions can be cancelled."
+msgstr "لا يمكن إلغاء إلا التنويم في حالة مسودة."
+
+#. module: hospital_management
+#. odoo-python
+#: code:addons/hospital_management/models/hospital_admission.py
+msgid "Only draft or cancelled admissions can be deleted."
+msgstr "لا يمكن حذف إلا التنويم في حالة مسودة أو ملغي."
+
+#. module: hospital_management
+#. odoo-python
+#: code:addons/hospital_management/models/hospital_lab.py
+msgid "Only open lab requests can be validated."
+msgstr "لا يمكن اعتماد إلا طلبات التحاليل المفتوحة."
+
+#. module: hospital_management
+msgid "Open Admission"
+msgstr "فتح التنويم"
+
+#. module: hospital_management
+msgid "Open admission"
+msgstr "فتح التنويم"
+
+#. module: hospital_management
+msgid "Oral"
+msgstr "بالفم"
+
+#. module: hospital_management
+msgid "Orthopedics"
+msgstr "العظام"
+
+#. module: hospital_management
+msgid "Other"
+msgstr "أخرى"
+
+#. module: hospital_management
+msgid "Out of Service"
+msgstr "خارج الخدمة"
+
+#. module: hospital_management
+msgid "Overweight"
+msgstr "زيادة الوزن"
+
+#. module: hospital_management
+msgid "Patient"
+msgstr "المريض"
+
+#. module: hospital_management
+msgid "Patient ID"
+msgstr "رقم المريض"
+
+#. module: hospital_management
+#. odoo-python
+#: code:addons/hospital_management/wizard/hospital_admission_discharge.py
+#, python-format
+msgid "Patient discharged. The bed %s is available again."
+msgstr "خرج المريض. السرير %s متاح مرة أخرى."
+
+#. module: hospital_management
+msgid "Patient name"
+msgstr "اسم المريض"
+
+#. module: hospital_management
+#. odoo-javascript
+#: code:addons/hospital_management/static/src/dashboard/hospital_dashboard.xml
+msgid "Patients"
+msgstr "المرضى"
+
+#. module: hospital_management
+msgid "Patients can request an appointment with this doctor from the patient portal."
+msgstr "يمكن للمرضى طلب موعد مع هذا الطبيب من بوابة المرضى."
+
+#. module: hospital_management
+msgid "Peanuts"
+msgstr "الفول السوداني"
+
+#. module: hospital_management
+msgid "Pediatric"
+msgstr "الأطفال"
+
+#. module: hospital_management
+msgid "Pediatric Ward"
+msgstr "عنبر الأطفال"
+
+#. module: hospital_management
+msgid "Pediatrics"
+msgstr "طب الأطفال"
+
+#. module: hospital_management
+msgid "Penicillin"
+msgstr "البنسلين"
+
+#. module: hospital_management
+msgid "Personal Information"
+msgstr "البيانات الشخصية"
+
+#. module: hospital_management
+msgid "Phone"
+msgstr "الهاتف"
+
+#. module: hospital_management
+msgid "Planned"
+msgstr "مخطط"
+
+#. module: hospital_management
+msgid "Platelets"
+msgstr "الصفائح الدموية"
+
+#. module: hospital_management
+#. odoo-python
+#: code:addons/hospital_management/controllers/portal.py
+msgid "Please choose a date and time in the future."
+msgstr "يرجى اختيار تاريخ ووقت في المستقبل."
+
+#. module: hospital_management
+#. odoo-python
+#: code:addons/hospital_management/controllers/portal.py
+msgid "Please choose a doctor."
+msgstr "يرجى اختيار الطبيب."
+
+#. module: hospital_management
+#. odoo-python
+#: code:addons/hospital_management/controllers/portal.py
+msgid "Please choose a valid date and time."
+msgstr "يرجى اختيار تاريخ ووقت صحيحين."
+
+#. module: hospital_management
+msgid "Prescribed On"
+msgstr "تاريخ الوصف"
+
+#. module: hospital_management
+msgid "Prescription"
+msgstr "الروشتة"
+
+#. module: hospital_management
+msgid "Prescription Line"
+msgstr "سطر الروشتة"
+
+#. module: hospital_management
+msgid "Prescriptions"
+msgstr "الروشتات"
+
+#. module: hospital_management
+msgid "Prescriptions are written on the appointment, in the Prescription tab."
+msgstr "تُكتب الروشتة في الموعد، في تبويب الروشتة."
+
+#. module: hospital_management
+msgid "Print Discharge Summary"
+msgstr "طباعة ملخص الخروج"
+
+#. module: hospital_management
+msgid "Print Prescription"
+msgstr "طباعة الروشتة"
+
+#. module: hospital_management
+msgid "Print Results"
+msgstr "طباعة النتائج"
+
+#. module: hospital_management
+msgid "Priority"
+msgstr "الأولوية"
+
+#. module: hospital_management
+msgid "Private Rooms"
+msgstr "الغرف الخاصة"
+
+#. module: hospital_management
+msgid "Pulse (bpm)"
+msgstr "النبض (نبضة/دقيقة)"
+
+#. module: hospital_management
+msgid "Queue"
+msgstr "قائمة الانتظار"
+
+#. module: hospital_management
+msgid "Reason for Admission"
+msgstr "سبب التنويم"
+
+#. module: hospital_management
+msgid "Reason for Visit"
+msgstr "سبب الزيارة"
+
+#. module: hospital_management
+msgid "Reason for admission"
+msgstr "سبب التنويم"
+
+#. module: hospital_management
+msgid "Receptionist"
+msgstr "موظف الاستقبال"
+
+#. module: hospital_management
+msgid "Recovered"
+msgstr "تعافى"
+
+#. module: hospital_management
+msgid "Reference"
+msgstr "المرجع"
+
+#. module: hospital_management
+msgid "Referral"
+msgstr "تحويل"
+
+#. module: hospital_management
+msgid "Referred to Another Facility"
+msgstr "تحويل إلى منشأة أخرى"
+
+#. module: hospital_management
+#. odoo-javascript
+#: code:addons/hospital_management/static/src/dashboard/hospital_dashboard.xml
+msgid "Refresh"
+msgstr "تحديث"
+
+#. module: hospital_management
+msgid "Register your first patient"
+msgstr "سجّل أول مريض"
+
+#. module: hospital_management
+msgid "Related User"
+msgstr "المستخدم المرتبط"
+
+#. module: hospital_management
+msgid "Relationship"
+msgstr "صلة القرابة"
+
+#. module: hospital_management
+msgid "Reminder Sent"
+msgstr "تم إرسال التذكير"
+
+#. module: hospital_management
+msgid "Reminder: your appointment {{ object.name }}"
+msgstr "تذكير: موعدك {{ object.name }}"
+
+#. module: hospital_management
+msgid "Reopen"
+msgstr "إعادة فتح"
+
+#. module: hospital_management
+msgid "Report"
+msgstr "التقرير"
+
+#. module: hospital_management
+msgid "Reporting"
+msgstr "التقارير"
+
+#. module: hospital_management
+msgid "Request"
+msgstr "الطلب"
+
+#. module: hospital_management
+msgid "Request Date"
+msgstr "تاريخ الطلب"
+
+#. module: hospital_management
+msgid "Request Lab Test"
+msgstr "طلب تحليل"
+
+#. module: hospital_management
+msgid "Requested"
+msgstr "مطلوب"
+
+#. module: hospital_management
+msgid "Requested By"
+msgstr "بطلب من"
+
+#. module: hospital_management
+msgid "Requested On"
+msgstr "تاريخ الطلب"
+
+#. module: hospital_management
+#. odoo-javascript
+#: code:addons/hospital_management/static/src/dashboard/hospital_dashboard.js
+msgid "Requests to Confirm"
+msgstr "طلبات بانتظار التأكيد"
+
+#. module: hospital_management
+msgid "Reset to Draft"
+msgstr "إرجاع إلى مسودة"
+
+#. module: hospital_management
+msgid "Reset to Requested"
+msgstr "إرجاع إلى مطلوب"
+
+#. module: hospital_management
+msgid "Respiratory Rate (/min)"
+msgstr "معدل التنفس (/دقيقة)"
+
+#. module: hospital_management
+msgid "Responsible User"
+msgstr "المستخدم المسؤول"
+
+#. module: hospital_management
+msgid "Result"
+msgstr "النتيجة"
+
+#. module: hospital_management
+msgid "Results On"
+msgstr "تاريخ النتائج"
+
+#. module: hospital_management
+msgid "Results Ready"
+msgstr "النتائج جاهزة"
+
+#. module: hospital_management
+msgid "Route"
+msgstr "طريقة الإعطاء"
+
+#. module: hospital_management
+msgid "Routine"
+msgstr "عادي"
+
+#. module: hospital_management
+msgid "Rx"
+msgstr "العلاج Rx"
+
+#. module: hospital_management
+msgid "SMS Delivery error"
+msgstr "خطأ في تسليم الرسائل النصية"
+
+#. module: hospital_management
+msgid "Sachet"
+msgstr "كيس"
+
+#. module: hospital_management
+msgid "Sample"
+msgstr "العينة"
+
+#. module: hospital_management
+msgid "Sample Collected"
+msgstr "تم سحب العينة"
+
+#. module: hospital_management
+msgid "Sample Collected On"
+msgstr "تاريخ سحب العينة"
+
+#. module: hospital_management
+msgid "Send Request"
+msgstr "إرسال الطلب"
+
+#. module: hospital_management
+msgid "Sequence"
+msgstr "التسلسل"
+
+#. module: hospital_management
+msgid "Services offered, opening hours, location..."
+msgstr "الخدمات المقدمة، مواعيد العمل، المكان..."
+
+#. module: hospital_management
+msgid "Short code shown on reports, e.g. CARD or PED."
+msgstr "رمز مختصر يظهر في التقارير، مثل CARD أو PED."
+
+#. module: hospital_management
+msgid "Single"
+msgstr "أعزب"
+
+#. module: hospital_management
+msgid "SpO2 (%)"
+msgstr "تشبع الأكسجين SpO2 (%)"
+
+#. module: hospital_management
+msgid "Specialties"
+msgstr "التخصصات"
+
+#. module: hospital_management
+msgid "Specialty"
+msgstr "التخصص"
+
+#. module: hospital_management
+msgid "Start Consultation"
+msgstr "بدء الكشف"
+
+#. module: hospital_management
+msgid "State"
+msgstr "الحالة"
+
+#. module: hospital_management
+msgid "Status"
+msgstr "الحالة"
+
+#. module: hospital_management
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"الحالة حسب الأنشطة\n"
+"متأخر: تجاوز تاريخ الاستحقاق\n"
+"اليوم: تاريخ النشاط هو اليوم\n"
+"مخطط: أنشطة مستقبلية."
+
+#. module: hospital_management
+msgid "Stay"
+msgstr "الإقامة"
+
+#. module: hospital_management
+msgid "Stool"
+msgstr "براز"
+
+#. module: hospital_management
+msgid "Strength"
+msgstr "التركيز"
+
+#. module: hospital_management
+msgid "Subcutaneous"
+msgstr "تحت الجلد"
+
+#. module: hospital_management
+msgid "Sulfa Drugs"
+msgstr "أدوية السلفا"
+
+#. module: hospital_management
+msgid "Surgical"
+msgstr "الجراحة"
+
+#. module: hospital_management
+msgid "Surgical history, family history, habits..."
+msgstr "التاريخ الجراحي، التاريخ العائلي، العادات..."
+
+#. module: hospital_management
+msgid "Swab"
+msgstr "مسحة"
+
+#. module: hospital_management
+msgid "Syrup"
+msgstr "شراب"
+
+#. module: hospital_management
+msgid "TSH"
+msgstr "هرمون TSH"
+
+#. module: hospital_management
+msgid "Tablet"
+msgstr "قرص"
+
+#. module: hospital_management
+msgid "Temperature (°C)"
+msgstr "درجة الحرارة (°م)"
+
+#. module: hospital_management
+msgid "Test"
+msgstr "التحليل"
+
+#. module: hospital_management
+msgid "Test Catalog"
+msgstr "قائمة التحاليل"
+
+#. module: hospital_management
+msgid "Test Count"
+msgstr "عدد التحاليل"
+
+#. module: hospital_management
+msgid "Tests"
+msgstr "التحاليل"
+
+#. module: hospital_management
+msgid "The board shows in real time which beds are free, occupied or out of service."
+msgstr "تعرض اللوحة لحظيًا الأسرّة المتاحة والمشغولة وخارج الخدمة."
+
+#. module: hospital_management
+#. odoo-python
+#: code:addons/hospital_management/models/hospital_admission.py
+msgid "The discharge date cannot be before the admission date."
+msgstr "لا يمكن أن يكون تاريخ الخروج قبل تاريخ الدخول."
+
+#. module: hospital_management
+msgid "The duration of an appointment must be positive."
+msgstr "يجب أن تكون مدة الموعد أكبر من صفر."
+
+#. module: hospital_management
+msgid "The patient ID must be unique."
+msgstr "يجب ألا يتكرر رقم المريض."
+
+#. module: hospital_management
+#. odoo-python
+#: code:addons/hospital_management/models/hospital_lab.py
+msgid "The sample can only be collected on a requested lab test."
+msgstr "لا يمكن سحب العينة إلا لطلب تحليل في حالة مطلوب."
+
+#. module: hospital_management
+#. odoo-python
+#: code:addons/hospital_management/controllers/portal.py
+msgid "This time is not available. Please choose another time."
+msgstr "هذا الوقت غير متاح. يرجى اختيار وقت آخر."
+
+#. module: hospital_management
+msgid "This user is already linked to another doctor."
+msgstr "هذا المستخدم مرتبط بطبيب آخر."
+
+#. module: hospital_management
+msgid "Time"
+msgstr "الوقت"
+
+#. module: hospital_management
+msgid "To Process"
+msgstr "قيد التنفيذ"
+
+#. module: hospital_management
+msgid "Today"
+msgstr "اليوم"
+
+#. module: hospital_management
+#. odoo-javascript
+#: code:addons/hospital_management/static/src/dashboard/hospital_dashboard.xml
+msgid "Today's Schedule"
+msgstr "جدول اليوم"
+
+#. module: hospital_management
+msgid "Today's patients move from Confirmed to Checked In, In Consultation and Done."
+msgstr "ينتقل مرضى اليوم من مؤكد إلى حضر ثم في الكشف ثم تم."
+
+#. module: hospital_management
+msgid "Topical"
+msgstr "موضعي"
+
+#. module: hospital_management
+msgid "Total"
+msgstr "الإجمالي"
+
+#. module: hospital_management
+msgid "Total Cholesterol"
+msgstr "الكوليسترول الكلي"
+
+#. module: hospital_management
+msgid "Treatment Given"
+msgstr "العلاج المقدَّم"
+
+#. module: hospital_management
+msgid "Treatment Plan"
+msgstr "خطة العلاج"
+
+#. module: hospital_management
+msgid "Troponin I"
+msgstr "التروبونين I"
+
+#. module: hospital_management
+msgid "Twice a day"
+msgstr "مرتين يوميًا"
+
+#. module: hospital_management
+msgid "Type"
+msgstr "النوع"
+
+#. module: hospital_management
+msgid "Type 2 Diabetes"
+msgstr "السكري من النوع الثاني"
+
+#. module: hospital_management
+msgid "Type of the exception activity on record."
+msgstr "نوع النشاط الاستثنائي في السجل."
+
+#. module: hospital_management
+msgid "Underweight"
+msgstr "نقص الوزن"
+
+#. module: hospital_management
+msgid "Unit"
+msgstr "الوحدة"
+
+#. module: hospital_management
+msgid "Upcoming"
+msgstr "القادمة"
+
+#. module: hospital_management
+#. odoo-javascript
+#: code:addons/hospital_management/static/src/dashboard/hospital_dashboard.xml
+msgid "Urgent"
+msgstr "عاجل"
+
+#. module: hospital_management
+msgid "Urinalysis"
+msgstr "تحليل البول"
+
+#. module: hospital_management
+msgid "Urine"
+msgstr "بول"
+
+#. module: hospital_management
+msgid "Urine Analysis"
+msgstr "تحليل بول كامل"
+
+#. module: hospital_management
+msgid "Validate Results"
+msgstr "اعتماد النتائج"
+
+#. module: hospital_management
+msgid "Validated By"
+msgstr "اعتمد بواسطة"
+
+#. module: hospital_management
+msgid "Validated by"
+msgstr "اعتمد بواسطة"
+
+#. module: hospital_management
+#. odoo-python
+#: code:addons/hospital_management/models/hospital_lab.py
+msgid "Validated results cannot be cancelled."
+msgstr "لا يمكن إلغاء النتائج المعتمدة."
+
+#. module: hospital_management
+msgid "Visits"
+msgstr "الزيارات"
+
+#. module: hospital_management
+#. odoo-python
+#: code:addons/hospital_management/models/hospital_appointment.py
+#, python-format
+msgid "Visits of %s"
+msgstr "زيارات %s"
+
+#. module: hospital_management
+msgid "Vital Signs"
+msgstr "العلامات الحيوية"
+
+#. module: hospital_management
+#. odoo-javascript
+#: code:addons/hospital_management/static/src/dashboard/hospital_dashboard.js
+#: code:addons/hospital_management/static/src/dashboard/hospital_dashboard.xml
+msgid "Waiting Room"
+msgstr "غرفة الانتظار"
+
+#. module: hospital_management
+msgid "Waiting Time (min)"
+msgstr "مدة الانتظار (دقيقة)"
+
+#. module: hospital_management
+msgid "Ward"
+msgstr "العنبر"
+
+#. module: hospital_management
+msgid "Ward Count"
+msgstr "عدد العنابر"
+
+#. module: hospital_management
+msgid "Ward Type"
+msgstr "نوع العنبر"
+
+#. module: hospital_management
+msgid "Wards"
+msgstr "العنابر"
+
+#. module: hospital_management
+msgid "Wards and Beds"
+msgstr "العنابر والأسرّة"
+
+#. module: hospital_management
+msgid "Website Messages"
+msgstr "رسائل الموقع"
+
+#. module: hospital_management
+msgid "Website communication history"
+msgstr "سجل التواصل عبر الموقع"
+
+#. module: hospital_management
+msgid "Weight (kg)"
+msgstr "الوزن (كجم)"
+
+#. module: hospital_management
+msgid "What brings the patient today?"
+msgstr "ما سبب حضور المريض اليوم؟"
+
+#. module: hospital_management
+msgid "When needed"
+msgstr "عند اللزوم"
+
+#. module: hospital_management
+msgid "White Blood Cells"
+msgstr "كرات الدم البيضاء"
+
+#. module: hospital_management
+msgid "Widowed"
+msgstr "أرمل"
+
+#. module: hospital_management
+msgid "With Allergies"
+msgstr "لديهم حساسية"
+
+#. module: hospital_management
+msgid "Work"
+msgstr "العمل"
+
+#. module: hospital_management
+#. odoo-python
+#: code:addons/hospital_management/controllers/portal.py
+#, python-format
+msgid "You already have %s requests waiting for confirmation."
+msgstr "لديك بالفعل %s طلبات بانتظار التأكيد."
+
+#. module: hospital_management
+msgid "You have no lab results yet."
+msgstr "لا توجد لديك نتائج تحاليل بعد."
+
+#. module: hospital_management
+msgid "You have no upcoming appointment."
+msgstr "لا توجد لديك مواعيد قادمة."
+
+#. module: hospital_management
+msgid "Your appointment {{ object.name }} is confirmed"
+msgstr "تم تأكيد موعدك {{ object.name }}"
+
+#. module: hospital_management
+msgid "Your request has been sent. We will confirm the appointment shortly."
+msgstr "تم إرسال طلبك. سنؤكد الموعد قريبًا."
+
+#. module: hospital_management
+msgid "abnormal"
+msgstr "غير طبيعي"
+
+#. module: hospital_management
+msgid "appointments"
+msgstr "موعد"
+
+#. module: hospital_management
+#. odoo-javascript
+#: code:addons/hospital_management/static/src/dashboard/hospital_dashboard.xml
+msgid "done ·"
+msgstr "تم ·"
+
+#. module: hospital_management
+msgid "e.g. 1 tablet"
+msgstr "مثال: قرص واحد"
+
+#. module: hospital_management
+msgid "e.g. 500 mg, 5 mg/ml"
+msgstr "مثال: 500 مجم، 5 مجم/مل"
+
+#. module: hospital_management
+msgid "e.g. Bed 1"
+msgstr "مثال: سرير 1"
+
+#. module: hospital_management
+msgid "e.g. Cardiology"
+msgstr "مثال: أمراض القلب"
+
+#. module: hospital_management
+msgid "e.g. Dr. Sara Ahmed"
+msgstr "مثال: د. سارة أحمد"
+
+#. module: hospital_management
+msgid "e.g. General Ward A"
+msgstr "مثال: العنبر العام أ"
+
+#. module: hospital_management
+msgid "e.g. Panadol"
+msgstr "مثال: بنادول"
+
+#. module: hospital_management
+msgid "e.g. Paracetamol"
+msgstr "مثال: باراسيتامول"
+
+#. module: hospital_management
+msgid "e.g. after meals"
+msgstr "مثال: بعد الأكل"
+
+#. module: hospital_management
+#. odoo-javascript
+#: code:addons/hospital_management/static/src/dashboard/hospital_dashboard.xml
+msgid "in consultation"
+msgstr "في الكشف"
+
+#. module: hospital_management
+msgid "tests"
+msgstr "تحاليل"
+
+#. module: hospital_management
+msgid ""
+"·\n"
+"                            <strong>Results On:</strong>"
+msgstr ""
+"·\n"
+"                            <strong>تاريخ النتائج:</strong>"
+
+#. module: hospital_management
+msgid ""
+"·\n"
+"                            <strong>Sample Collected On:</strong>"
+msgstr ""
+"·\n"
+"                            <strong>تاريخ سحب العينة:</strong>"
+
+#. module: hospital_management
+msgid "· <span>License</span>"
+msgstr "· <span>ترخيص رقم</span>"
+

@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Wards -->
+    <record id="view_hospital_ward_list" model="ir.ui.view">
+        <field name="name">hospital.ward.list</field>
+        <field name="model">hospital.ward</field>
+        <field name="arch" type="xml">
+            <list string="Wards">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="code" optional="show"/>
+                <field name="ward_type"/>
+                <field name="department_id"/>
+                <field name="floor" optional="show"/>
+                <field name="bed_count"/>
+                <field name="available_bed_count"/>
+                <field name="occupancy_rate" widget="progressbar"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_hospital_ward_form" model="ir.ui.view">
+        <field name="name">hospital.ward.form</field>
+        <field name="model">hospital.ward</field>
+        <field name="arch" type="xml">
+            <form string="Ward">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_beds" type="object" class="oe_stat_button" icon="fa-bed">
+                            <field name="available_bed_count" widget="statinfo" string="Free Beds"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="e.g. General Ward A"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="ward_type"/>
+                            <field name="department_id"/>
+                            <field name="code"/>
+                            <field name="floor"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="bed_count"/>
+                            <field name="occupied_bed_count"/>
+                            <field name="occupancy_rate" widget="progressbar"/>
+                        </group>
+                    </group>
+                    <field name="bed_ids">
+                        <list editable="bottom" decoration-warning="state == 'occupied'" decoration-muted="state == 'maintenance'">
+                            <field name="sequence" widget="handle"/>
+                            <field name="name"/>
+                            <field name="under_maintenance"/>
+                            <field name="current_patient_id"/>
+                            <field name="state" widget="badge"
+                                   decoration-success="state == 'available'"
+                                   decoration-warning="state == 'occupied'"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_hospital_ward" model="ir.actions.act_window">
+        <field name="name">Wards</field>
+        <field name="res_model">hospital.ward</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Beds -->
+    <record id="view_hospital_bed_kanban" model="ir.ui.view">
+        <field name="name">hospital.bed.kanban</field>
+        <field name="model">hospital.bed</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="ward_id" group_create="false" group_delete="false" records_draggable="false"
+                    quick_create="false" sample="1">
+                <field name="state"/>
+                <field name="current_admission_id"/>
+                <templates>
+                    <t t-name="card">
+                        <div t-attf-class="d-flex align-items-center border-start border-4 ps-2 #{record.state.raw_value == 'occupied' ? 'border-warning' : record.state.raw_value == 'available' ? 'border-success' : 'border-secondary'}">
+                            <i class="fa fa-bed fa-lg me-2" title="Bed"/>
+                            <field name="name" class="fw-bold fs-5"/>
+                            <field name="state" widget="badge" class="ms-auto"
+                                   decoration-success="state == 'available'"
+                                   decoration-warning="state == 'occupied'"/>
+                        </div>
+                        <t t-if="record.state.raw_value == 'occupied'">
+                            <field name="current_patient_id" class="fw-bold mt-2"/>
+                            <div class="text-muted small"><i class="fa fa-user-md me-1" title="Doctor"/><field name="current_doctor_id"/></div>
+                            <div class="d-flex align-items-center gap-1 text-muted small"><i class="fa fa-sign-in" title="Since"/><field name="admitted_since" options="{'show_time': false}"/></div>
+                        </t>
+                        <footer t-if="record.state.raw_value != 'maintenance'">
+                            <button name="action_open_admission" type="object" class="btn btn-sm btn-link p-0 ms-auto">
+                                <t t-if="record.state.raw_value == 'occupied'">Open admission</t>
+                                <t t-else="">Admit a patient</t>
+                            </button>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="view_hospital_bed_list" model="ir.ui.view">
+        <field name="name">hospital.bed.list</field>
+        <field name="model">hospital.bed</field>
+        <field name="arch" type="xml">
+            <list string="Beds" editable="bottom" decoration-warning="state == 'occupied'">
+                <field name="ward_id"/>
+                <field name="name"/>
+                <field name="under_maintenance"/>
+                <field name="current_patient_id"/>
+                <field name="admitted_since" options="{'show_time': false}"/>
+                <field name="state" widget="badge" decoration-success="state == 'available'" decoration-warning="state == 'occupied'"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_hospital_bed_form" model="ir.ui.view">
+        <field name="name">hospital.bed.form</field>
+        <field name="model">hospital.bed</field>
+        <field name="arch" type="xml">
+            <form string="Bed">
+                <header>
+                    <button name="action_open_admission" type="object" string="Admit a Patient" class="btn-primary"
+                            invisible="state != 'available'"/>
+                    <button name="action_open_admission" type="object" string="Open Admission"
+                            invisible="state != 'occupied'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="e.g. Bed 1"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="ward_id"/>
+                            <field name="department_id"/>
+                            <field name="under_maintenance"/>
+                        </group>
+                        <group invisible="not current_admission_id">
+                            <field name="current_admission_id"/>
+                            <field name="current_patient_id"/>
+                            <field name="current_doctor_id"/>
+                            <field name="admitted_since"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_hospital_bed_search" model="ir.ui.view">
+        <field name="name">hospital.bed.search</field>
+        <field name="model">hospital.bed</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="ward_id"/>
+                <field name="current_patient_id"/>
+                <filter name="filter_available" string="Available" domain="[('state', '=', 'available')]"/>
+                <filter name="filter_occupied" string="Occupied" domain="[('state', '=', 'occupied')]"/>
+                <filter name="filter_maintenance" string="Out of Service" domain="[('state', '=', 'maintenance')]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_ward" string="Ward" context="{'group_by': 'ward_id'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_type" string="Ward Type" context="{'group_by': 'ward_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_hospital_bed_board" model="ir.actions.act_window">
+        <field name="name">Bed Board</field>
+        <field name="res_model">hospital.bed</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your wards and beds</p>
+            <p>The board shows in real time which beds are free, occupied or out of service.</p>
+        </field>
+    </record>
+</odoo>

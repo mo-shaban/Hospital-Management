@@ -1,0 +1,32 @@
+.o_hospital_dashboard {
+    .o_hm_kpis {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+        gap: 1rem;
+    }
+    .o_hm_kpi {
+        border-top: 4px solid $o-action;
+        transition: box-shadow .15s;
+        &:hover { box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .1); }
+        &.o_hm_static { cursor: default; &:hover { box-shadow: none; } }
+        &.o_hm_warn { border-top-color: $danger; .o_hm_kpi_icon { color: $danger; } }
+    }
+    .o_hm_kpi_icon { color: $o-action; opacity: .85; }
+    .o_hm_kpi_value { font-size: 1.75rem; font-weight: 700; line-height: 1; }
+    .o_hm_clickable { cursor: pointer; &:hover { background: $gray-100; } }
+    .o_hm_time { width: 3.5rem; flex-shrink: 0; }
+    .o_hm_bar_row {
+        display: flex;
+        align-items: center;
+        gap: .75rem;
+        margin-bottom: .5rem;
+        cursor: pointer;
+    }
+    .o_hm_bar_label { width: 10rem; flex-shrink: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .o_hm_bar_track { flex: 1; background: $gray-200; border-radius: 4px; height: .75rem; }
+    .o_hm_bar { height: 100%; border-radius: 4px; background: $success; min-width: 2px; }
+    .o_hm_bar_high { background: $warning; }
+    .o_hm_bar_full { background: $danger; }
+    .o_hm_bar_dep { background: $info; }
+    .o_hm_bar_count { width: 3rem; text-align: end; font-weight: 700; }
+}

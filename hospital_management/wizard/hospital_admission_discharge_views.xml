@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_hospital_admission_discharge_wizard_form" model="ir.ui.view">
+        <field name="name">hospital.admission.discharge.wizard.form</field>
+        <field name="model">hospital.admission.discharge.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Discharge Patient">
+                <group>
+                    <group>
+                        <field name="admission_id"/>
+                        <field name="patient_id"/>
+                    </group>
+                    <group>
+                        <field name="discharge_date"/>
+                        <field name="discharge_condition"/>
+                    </group>
+                </group>
+                <group>
+                    <field name="discharge_summary" placeholder="Course in hospital, procedures, final diagnosis..."/>
+                    <field name="discharge_instructions" placeholder="Medication, diet, activity, follow-up visit..."/>
+                </group>
+                <footer>
+                    <button name="action_confirm" type="object" string="Discharge" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Medicines -->
+    <record id="view_hospital_medicine_list" model="ir.ui.view">
+        <field name="name">hospital.medicine.list</field>
+        <field name="model">hospital.medicine</field>
+        <field name="arch" type="xml">
+            <list string="Medicines">
+                <field name="name"/>
+                <field name="generic_name"/>
+                <field name="strength"/>
+                <field name="form"/>
+                <field name="route" optional="show"/>
+                <field name="default_dose" optional="show"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_hospital_medicine_form" model="ir.ui.view">
+        <field name="name">hospital.medicine.form</field>
+        <field name="model">hospital.medicine</field>
+        <field name="arch" type="xml">
+            <form string="Medicine">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="e.g. Panadol"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="generic_name" placeholder="e.g. Paracetamol"/>
+                            <field name="strength"/>
+                            <field name="form"/>
+                        </group>
+                        <group>
+                            <field name="route"/>
+                            <field name="default_dose"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                    </group>
+                    <field name="notes" placeholder="Contraindications, interactions..."/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_hospital_medicine_search" model="ir.ui.view">
+        <field name="name">hospital.medicine.search</field>
+        <field name="model">hospital.medicine</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" filter_domain="['|', ('name', 'ilike', self), ('generic_name', 'ilike', self)]"/>
+                <filter name="filter_archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_form" string="Form" context="{'group_by': 'form'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_hospital_medicine" model="ir.actions.act_window">
+        <field name="name">Medicines</field>
+        <field name="res_model">hospital.medicine</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Prescription lines (medication history) -->
+    <record id="view_hospital_prescription_line_list" model="ir.ui.view">
+        <field name="name">hospital.prescription.line.list</field>
+        <field name="model">hospital.prescription.line</field>
+        <field name="arch" type="xml">
+            <list string="Prescriptions" create="0" edit="0">
+                <field name="prescribed_on"/>
+                <field name="patient_id"/>
+                <field name="doctor_id"/>
+                <field name="medicine_id"/>
+                <field name="dose"/>
+                <field name="frequency"/>
+                <field name="route" optional="hide"/>
+                <field name="duration_days"/>
+                <field name="instructions" optional="show"/>
+                <field name="appointment_id" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_hospital_prescription_line_pivot" model="ir.ui.view">
+        <field name="name">hospital.prescription.line.pivot</field>
+        <field name="model">hospital.prescription.line</field>
+        <field name="arch" type="xml">
+            <pivot string="Prescriptions">
+                <field name="medicine_id" type="row"/>
+                <field name="prescribed_on" interval="month" type="col"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="view_hospital_prescription_line_search" model="ir.ui.view">
+        <field name="name">hospital.prescription.line.search</field>
+        <field name="model">hospital.prescription.line</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="patient_id"/>
+                <field name="medicine_id"/>
+                <field name="doctor_id"/>
+                <filter name="filter_my" string="My Prescriptions" domain="[('doctor_id.user_id', '=', uid)]"/>
+                <filter name="filter_date" string="Date" date="prescribed_on"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_patient" string="Patient" context="{'group_by': 'patient_id'}"/>
+                    <filter name="group_medicine" string="Medicine" context="{'group_by': 'medicine_id'}"/>
+                    <filter name="group_doctor" string="Doctor" context="{'group_by': 'doctor_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_hospital_prescription_line" model="ir.actions.act_window">
+        <field name="name">Prescriptions</field>
+        <field name="res_model">hospital.prescription.line</field>
+        <field name="view_mode">list,pivot</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_empty_folder">No prescription yet</p>
+            <p>Prescriptions are written on the appointment, in the Prescription tab.</p>
+        </field>
+    </record>
+</odoo>

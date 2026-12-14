@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_hospital_patient_list" model="ir.ui.view">
+        <field name="name">hospital.patient.list</field>
+        <field name="model">hospital.patient</field>
+        <field name="arch" type="xml">
+            <list string="Patients">
+                <field name="ref"/>
+                <field name="name"/>
+                <field name="gender" optional="show"/>
+                <field name="age" optional="show"/>
+                <field name="blood_type" optional="show"/>
+                <field name="phone" optional="show"/>
+                <field name="national_id" optional="hide"/>
+                <field name="insurance_company" optional="hide"/>
+                <field name="allergy_ids" widget="many2many_tags" options="{'color_field': 'color'}" optional="show"/>
+                <field name="last_visit" optional="show"/>
+                <field name="is_admitted" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_hospital_patient_kanban" model="ir.ui.view">
+        <field name="name">hospital.patient.kanban</field>
+        <field name="model">hospital.patient</field>
+        <field name="arch" type="xml">
+            <kanban sample="1">
+                <field name="image_128"/>
+                <templates>
+                    <t t-name="card" class="flex-row">
+                        <aside class="o_kanban_aside_full">
+                            <field t-if="record.image_128.raw_value" name="image_128" widget="background_image" class="d-block position-relative"/>
+                            <div t-else="" class="d-flex align-items-center justify-content-center bg-100 bg-gradient">
+                                <i class="fa fa-user fa-3x opacity-50" title="Patient"/>
+                            </div>
+                        </aside>
+                        <main class="ms-2">
+                            <field name="name" class="fw-bold fs-5"/>
+                            <field name="ref" class="text-muted"/>
+                            <div>
+                                <field name="gender"/>
+                                <span t-if="record.age_display.raw_value"> · <field name="age_display"/></span>
+                                <span t-if="record.blood_type.raw_value" class="badge text-bg-danger ms-2"><field name="blood_type"/></span>
+                            </div>
+                            <div t-if="record.phone.raw_value"><i class="fa fa-phone me-1 text-primary" title="Phone"/><field name="phone"/></div>
+                            <field name="allergy_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                            <footer>
+                                <span t-if="record.is_admitted.raw_value" class="badge text-bg-warning">Admitted</span>
+                                <field name="activity_ids" widget="kanban_activity" class="ms-auto"/>
+                            </footer>
+                        </main>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_hospital_patient_form" model="ir.ui.view">
+        <field name="name">hospital.patient.form</field>
+        <field name="model">hospital.patient</field>
+        <field name="arch" type="xml">
+            <form string="Patient">
+                <header>
+                    <button name="action_book_appointment" type="object" string="Book Appointment" class="btn-primary"
+                            groups="hospital_management.group_hospital_receptionist,hospital_management.group_hospital_doctor"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_appointments" type="object" class="oe_stat_button" icon="fa-calendar">
+                            <field name="appointment_count" widget="statinfo" string="Appointments"/>
+                        </button>
+                        <button name="action_view_admissions" type="object" class="oe_stat_button" icon="fa-bed">
+                            <field name="admission_count" widget="statinfo" string="Admissions"/>
+                        </button>
+                        <button name="action_view_lab_requests" type="object" class="oe_stat_button" icon="fa-flask"
+                                groups="hospital_management.group_hospital_doctor,hospital_management.group_hospital_lab">
+                            <field name="lab_request_count" widget="statinfo" string="Lab Requests"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <widget name="web_ribbon" title="Admitted" bg_color="text-bg-warning" invisible="not is_admitted or not active"/>
+                    <field name="image_1920" widget="image" class="oe_avatar" options="{'preview_image': 'image_128'}"/>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Patient name"/></h1>
+                        <h4 class="text-muted" invisible="not ref"><field name="ref"/></h4>
+                    </div>
+                    <group>
+                        <group string="Personal Information">
+                            <field name="gender"/>
+                            <field name="date_of_birth"/>
+                            <field name="age_display" invisible="not date_of_birth"/>
+                            <field name="blood_type"/>
+                            <field name="marital_status"/>
+                            <field name="national_id"/>
+                            <field name="nationality_id" options="{'no_create': True}"/>
+                        </group>
+                        <group string="Contact">
+                            <field name="phone" widget="phone"/>
+                            <field name="email" widget="email"/>
+                            <field name="partner_id" groups="hospital_management.group_hospital_manager"/>
+                            <field name="emergency_contact"/>
+                            <field name="emergency_relation"/>
+                            <field name="emergency_phone" widget="phone"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Medical Information" name="medical">
+                            <group>
+                                <group>
+                                    <field name="allergy_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                                    <field name="chronic_disease_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                                </group>
+                                <group>
+                                    <field name="last_visit"/>
+                                </group>
+                            </group>
+                            <group groups="hospital_management.group_hospital_doctor">
+                                <field name="medical_notes" placeholder="Surgical history, family history, habits..."/>
+                            </group>
+                        </page>
+                        <page string="Insurance" name="insurance">
+                            <group>
+                                <group>
+                                    <field name="insurance_company"/>
+                                    <field name="insurance_number"/>
+                                    <field name="insurance_expiry"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Visits" name="visits">
+                            <field name="appointment_ids" readonly="1">
+                                <list decoration-muted="state in ('cancelled', 'no_show')">
+                                    <field name="name"/>
+                                    <field name="start"/>
+                                    <field name="doctor_id"/>
+                                    <field name="department_id"/>
+                                    <field name="appointment_type"/>
+                                    <field name="state" widget="badge" decoration-success="state == 'done'" decoration-info="state in ('confirmed', 'arrived', 'in_consultation')"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Medication History" name="medication" groups="hospital_management.group_hospital_doctor">
+                            <field name="prescription_line_ids" readonly="1">
+                                <list>
+                                    <field name="prescribed_on"/>
+                                    <field name="medicine_id"/>
+                                    <field name="dose"/>
+                                    <field name="frequency"/>
+                                    <field name="duration_days"/>
+                                    <field name="doctor_id"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Lab Results" name="labs" groups="hospital_management.group_hospital_doctor,hospital_management.group_hospital_lab">
+                            <field name="lab_request_ids" readonly="1">
+                                <list decoration-danger="abnormal_count &gt; 0">
+                                    <field name="name"/>
+                                    <field name="request_date"/>
+                                    <field name="doctor_id"/>
+                                    <field name="test_count"/>
+                                    <field name="abnormal_count"/>
+                                    <field name="state" widget="badge" decoration-success="state == 'done'"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_hospital_patient_search" model="ir.ui.view">
+        <field name="name">hospital.patient.search</field>
+        <field name="model">hospital.patient</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" string="Patient" filter_domain="['|', '|', '|', ('name', 'ilike', self), ('ref', 'ilike', self), ('national_id', 'ilike', self), ('phone', 'ilike', self)]"/>
+                <field name="allergy_ids"/>
+                <field name="chronic_disease_ids"/>
+                <field name="insurance_company"/>
+                <filter name="filter_admitted" string="Admitted" domain="[('is_admitted', '=', True)]"/>
+                <separator/>
+                <filter name="filter_male" string="Male" domain="[('gender', '=', 'male')]"/>
+                <filter name="filter_female" string="Female" domain="[('gender', '=', 'female')]"/>
+                <separator/>
+                <filter name="filter_allergies" string="With Allergies" domain="[('allergy_ids', '!=', False)]"/>
+                <filter name="filter_chronic" string="Chronic Patients" domain="[('chronic_disease_ids', '!=', False)]"/>
+                <separator/>
+                <filter name="filter_archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_gender" string="Gender" context="{'group_by': 'gender'}"/>
+                    <filter name="group_blood" string="Blood Type" context="{'group_by': 'blood_type'}"/>
+                    <filter name="group_insurance" string="Insurance Company" context="{'group_by': 'insurance_company'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_hospital_patient" model="ir.actions.act_window">
+        <field name="name">Patients</field>
+        <field name="res_model">hospital.patient</field>
+        <field name="view_mode">kanban,list,form,activity</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Register your first patient</p>
+            <p>A patient ID is given automatically. Allergies and chronic diseases are shown on every appointment.</p>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,1171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Demo user Marc Demo is a doctor -->
+    <record id="base.user_demo" model="res.users">
+        <field name="groups_id" eval="[(4, ref('hospital_management.group_hospital_doctor'))]"/>
+    </record>
+
+    <!-- Specialties -->
+    <record id="specialty_cardiology" model="hospital.specialty">
+        <field name="name">Cardiology</field>
+        <field name="color">1</field>
+    </record>
+    <record id="specialty_pediatrics" model="hospital.specialty">
+        <field name="name">Pediatrics</field>
+        <field name="color">2</field>
+    </record>
+    <record id="specialty_internal" model="hospital.specialty">
+        <field name="name">Internal Medicine</field>
+        <field name="color">3</field>
+    </record>
+    <record id="specialty_orthopedics" model="hospital.specialty">
+        <field name="name">Orthopedics</field>
+        <field name="color">4</field>
+    </record>
+    <record id="specialty_obgyn" model="hospital.specialty">
+        <field name="name">Obstetrics and Gynecology</field>
+        <field name="color">5</field>
+    </record>
+    <record id="specialty_emergency" model="hospital.specialty">
+        <field name="name">Emergency Medicine</field>
+        <field name="color">6</field>
+    </record>
+
+    <!-- Departments -->
+    <record id="department_cardiology" model="hospital.department">
+        <field name="name">Cardiology</field>
+        <field name="code">CARD</field>
+        <field name="sequence">10</field>
+        <field name="color">1</field>
+    </record>
+    <record id="department_pediatrics" model="hospital.department">
+        <field name="name">Pediatrics</field>
+        <field name="code">PED</field>
+        <field name="sequence">20</field>
+        <field name="color">2</field>
+    </record>
+    <record id="department_internal" model="hospital.department">
+        <field name="name">Internal Medicine</field>
+        <field name="code">IM</field>
+        <field name="sequence">30</field>
+        <field name="color">3</field>
+    </record>
+    <record id="department_orthopedics" model="hospital.department">
+        <field name="name">Orthopedics</field>
+        <field name="code">ORTH</field>
+        <field name="sequence">40</field>
+        <field name="color">4</field>
+    </record>
+    <record id="department_obgyn" model="hospital.department">
+        <field name="name">Obstetrics and Gynecology</field>
+        <field name="code">OBGYN</field>
+        <field name="sequence">50</field>
+        <field name="color">5</field>
+    </record>
+    <record id="department_emergency" model="hospital.department">
+        <field name="name">Emergency</field>
+        <field name="code">ER</field>
+        <field name="sequence">60</field>
+        <field name="color">6</field>
+    </record>
+
+    <!-- Doctors -->
+    <record id="doctor_marc" model="hospital.doctor">
+        <field name="name">Dr. Marc Demo</field>
+        <field name="specialty_id" ref="specialty_internal"/>
+        <field name="department_id" ref="department_internal"/>
+        <field name="consultation_fee">250</field>
+        <field name="slot_duration">0.5</field>
+        <field name="license_number">MOH-10021</field>
+        <field name="user_id" ref="base.user_demo"/>
+    </record>
+    <record id="doctor_sara" model="hospital.doctor">
+        <field name="name">Dr. Sara Ahmed</field>
+        <field name="specialty_id" ref="specialty_cardiology"/>
+        <field name="department_id" ref="department_cardiology"/>
+        <field name="consultation_fee">400</field>
+        <field name="slot_duration">0.5</field>
+        <field name="license_number">MOH-20417</field>
+    </record>
+    <record id="doctor_omar" model="hospital.doctor">
+        <field name="name">Dr. Omar Hassan</field>
+        <field name="specialty_id" ref="specialty_pediatrics"/>
+        <field name="department_id" ref="department_pediatrics"/>
+        <field name="consultation_fee">300</field>
+        <field name="slot_duration">0.25</field>
+        <field name="license_number">MOH-31876</field>
+    </record>
+    <record id="doctor_khaled" model="hospital.doctor">
+        <field name="name">Dr. Khaled Youssef</field>
+        <field name="specialty_id" ref="specialty_orthopedics"/>
+        <field name="department_id" ref="department_orthopedics"/>
+        <field name="consultation_fee">350</field>
+        <field name="slot_duration">0.5</field>
+        <field name="license_number">MOH-44102</field>
+    </record>
+    <record id="doctor_mona" model="hospital.doctor">
+        <field name="name">Dr. Mona Ibrahim</field>
+        <field name="specialty_id" ref="specialty_obgyn"/>
+        <field name="department_id" ref="department_obgyn"/>
+        <field name="consultation_fee">350</field>
+        <field name="slot_duration">0.5</field>
+        <field name="license_number">MOH-52290</field>
+    </record>
+    <record id="doctor_tarek" model="hospital.doctor">
+        <field name="name">Dr. Tarek Nabil</field>
+        <field name="specialty_id" ref="specialty_emergency"/>
+        <field name="department_id" ref="department_emergency"/>
+        <field name="consultation_fee">200</field>
+        <field name="slot_duration">0.25</field>
+        <field name="license_number">MOH-60733</field>
+    </record>
+    <record id="department_cardiology" model="hospital.department"><field name="head_doctor_id" ref="doctor_sara"/></record>
+    <record id="department_pediatrics" model="hospital.department"><field name="head_doctor_id" ref="doctor_omar"/></record>
+    <record id="department_internal" model="hospital.department"><field name="head_doctor_id" ref="doctor_marc"/></record>
+    <record id="department_orthopedics" model="hospital.department"><field name="head_doctor_id" ref="doctor_khaled"/></record>
+    <record id="department_obgyn" model="hospital.department"><field name="head_doctor_id" ref="doctor_mona"/></record>
+    <record id="department_emergency" model="hospital.department"><field name="head_doctor_id" ref="doctor_tarek"/></record>
+
+    <!-- Allergies and chronic diseases -->
+    <record id="allergy_penicillin" model="hospital.allergy">
+        <field name="name">Penicillin</field>
+        <field name="color">1</field>
+    </record>
+    <record id="allergy_peanuts" model="hospital.allergy">
+        <field name="name">Peanuts</field>
+        <field name="color">1</field>
+    </record>
+    <record id="allergy_latex" model="hospital.allergy">
+        <field name="name">Latex</field>
+        <field name="color">4</field>
+    </record>
+    <record id="allergy_aspirin" model="hospital.allergy">
+        <field name="name">Aspirin</field>
+        <field name="color">5</field>
+    </record>
+    <record id="allergy_sulfa" model="hospital.allergy">
+        <field name="name">Sulfa Drugs</field>
+        <field name="color">6</field>
+    </record>
+    <record id="allergy_dust" model="hospital.allergy">
+        <field name="name">Dust</field>
+        <field name="color">7</field>
+    </record>
+    <record id="chronic_diabetes" model="hospital.chronic.disease">
+        <field name="name">Type 2 Diabetes</field>
+        <field name="color">3</field>
+    </record>
+    <record id="chronic_hypertension" model="hospital.chronic.disease">
+        <field name="name">Hypertension</field>
+        <field name="color">4</field>
+    </record>
+    <record id="chronic_asthma" model="hospital.chronic.disease">
+        <field name="name">Asthma</field>
+        <field name="color">5</field>
+    </record>
+    <record id="chronic_cad" model="hospital.chronic.disease">
+        <field name="name">Coronary Artery Disease</field>
+        <field name="color">6</field>
+    </record>
+    <record id="chronic_ckd" model="hospital.chronic.disease">
+        <field name="name">Chronic Kidney Disease</field>
+        <field name="color">7</field>
+    </record>
+    <record id="chronic_hypothyroidism" model="hospital.chronic.disease">
+        <field name="name">Hypothyroidism</field>
+        <field name="color">8</field>
+    </record>
+
+    <!-- Patients -->
+    <record id="patient_ahmed" model="hospital.patient">
+        <field name="name">Ahmed Mahmoud</field>
+        <field name="gender">male</field>
+        <field name="date_of_birth" eval="(DateTime.today() + relativedelta(years=-52, days=-64)).strftime('%Y-%m-%d')"/>
+        <field name="blood_type">o+</field>
+        <field name="marital_status">married</field>
+        <field name="national_id">29001011234567</field>
+        <field name="phone">+20 100 123 4567</field>
+        <field name="email">ahmed.demo@example.com</field>
+        <field name="allergy_ids" eval="[(4, ref('allergy_penicillin'))]"/>
+        <field name="chronic_disease_ids" eval="[(4, ref('chronic_diabetes')), (4, ref('chronic_hypertension'))]"/>
+        <field name="insurance_company">Bupa Egypt</field>
+        <field name="insurance_number">INS-234567</field>
+        <field name="emergency_contact">Family contact</field>
+        <field name="emergency_phone">+20 100 123 4567</field>
+    </record>
+    <record id="patient_fatima" model="hospital.patient">
+        <field name="name">Fatima Al-Zahrani</field>
+        <field name="gender">female</field>
+        <field name="date_of_birth" eval="(DateTime.today() + relativedelta(years=-34, days=-238)).strftime('%Y-%m-%d')"/>
+        <field name="blood_type">a+</field>
+        <field name="marital_status">married</field>
+        <field name="national_id">1023456789</field>
+        <field name="phone">+966 55 123 4567</field>
+        <field name="email">fatima.demo@example.com</field>
+        <field name="allergy_ids" eval="[(4, ref('allergy_latex'))]"/>
+        <field name="insurance_company">Tawuniya</field>
+        <field name="insurance_number">INS-456789</field>
+        <field name="emergency_contact">Family contact</field>
+        <field name="emergency_phone">+966 55 123 4567</field>
+    </record>
+    <record id="patient_youssef" model="hospital.patient">
+        <field name="name">Youssef Kamal</field>
+        <field name="gender">male</field>
+        <field name="date_of_birth" eval="(DateTime.today() + relativedelta(years=-7, days=-49)).strftime('%Y-%m-%d')"/>
+        <field name="blood_type">b+</field>
+        <field name="marital_status">single</field>
+        <field name="national_id">31703151234567</field>
+        <field name="phone">+20 111 222 3344</field>
+        <field name="email">youssef.demo@example.com</field>
+        <field name="allergy_ids" eval="[(4, ref('allergy_peanuts'))]"/>
+        <field name="chronic_disease_ids" eval="[(4, ref('chronic_asthma'))]"/>
+        <field name="emergency_contact">Family contact</field>
+        <field name="emergency_phone">+20 111 222 3344</field>
+    </record>
+    <record id="patient_mariam" model="hospital.patient">
+        <field name="name">Mariam Saleh</field>
+        <field name="gender">female</field>
+        <field name="date_of_birth" eval="(DateTime.today() + relativedelta(years=-28, days=-196)).strftime('%Y-%m-%d')"/>
+        <field name="blood_type">ab+</field>
+        <field name="marital_status">single</field>
+        <field name="national_id">29806201234567</field>
+        <field name="phone">+20 122 555 7788</field>
+        <field name="email">mariam.demo@example.com</field>
+        <field name="insurance_company">AXA</field>
+        <field name="insurance_number">INS-234567</field>
+        <field name="emergency_contact">Family contact</field>
+        <field name="emergency_phone">+20 122 555 7788</field>
+    </record>
+    <record id="patient_hassan" model="hospital.patient">
+        <field name="name">Hassan Ali</field>
+        <field name="gender">male</field>
+        <field name="date_of_birth" eval="(DateTime.today() + relativedelta(years=-67, days=-169)).strftime('%Y-%m-%d')"/>
+        <field name="blood_type">o-</field>
+        <field name="marital_status">widowed</field>
+        <field name="national_id">25705051234567</field>
+        <field name="phone">+20 101 444 9090</field>
+        <field name="email">hassan.demo@example.com</field>
+        <field name="allergy_ids" eval="[(4, ref('allergy_aspirin'))]"/>
+        <field name="chronic_disease_ids" eval="[(4, ref('chronic_cad')), (4, ref('chronic_hypertension'))]"/>
+        <field name="insurance_company">Misr Insurance</field>
+        <field name="insurance_number">INS-234567</field>
+        <field name="emergency_contact">Family contact</field>
+        <field name="emergency_phone">+20 101 444 9090</field>
+    </record>
+    <record id="patient_nour" model="hospital.patient">
+        <field name="name">Nour El-Din Farouk</field>
+        <field name="gender">male</field>
+        <field name="date_of_birth" eval="(DateTime.today() + relativedelta(years=-41, days=-287)).strftime('%Y-%m-%d')"/>
+        <field name="blood_type">a-</field>
+        <field name="marital_status">married</field>
+        <field name="national_id">1098765432</field>
+        <field name="phone">+966 50 987 6543</field>
+        <field name="email">nour.demo@example.com</field>
+        <field name="chronic_disease_ids" eval="[(4, ref('chronic_hypothyroidism'))]"/>
+        <field name="insurance_company">Bupa Arabia</field>
+        <field name="insurance_number">INS-765432</field>
+        <field name="emergency_contact">Family contact</field>
+        <field name="emergency_phone">+966 50 987 6543</field>
+    </record>
+    <record id="patient_layla" model="hospital.patient">
+        <field name="name">Layla Mostafa</field>
+        <field name="gender">female</field>
+        <field name="date_of_birth" eval="(DateTime.today() + relativedelta(years=-3, days=-21)).strftime('%Y-%m-%d')"/>
+        <field name="blood_type">o+</field>
+        <field name="marital_status">single</field>
+        <field name="national_id">32201101234567</field>
+        <field name="phone">+20 109 876 5432</field>
+        <field name="email">layla.demo@example.com</field>
+        <field name="emergency_contact">Family contact</field>
+        <field name="emergency_phone">+20 109 876 5432</field>
+    </record>
+    <record id="patient_omar_p" model="hospital.patient">
+        <field name="name">Omar Abdelrahman</field>
+        <field name="gender">male</field>
+        <field name="date_of_birth" eval="(DateTime.today() + relativedelta(years=-23, days=-161)).strftime('%Y-%m-%d')"/>
+        <field name="blood_type">b-</field>
+        <field name="marital_status">single</field>
+        <field name="national_id">30202021234567</field>
+        <field name="phone">+20 127 333 2211</field>
+        <field name="email">omar_p.demo@example.com</field>
+        <field name="allergy_ids" eval="[(4, ref('allergy_dust'))]"/>
+        <field name="chronic_disease_ids" eval="[(4, ref('chronic_asthma'))]"/>
+        <field name="emergency_contact">Family contact</field>
+        <field name="emergency_phone">+20 127 333 2211</field>
+    </record>
+    <record id="patient_salma" model="hospital.patient">
+        <field name="name">Salma Hussein</field>
+        <field name="gender">female</field>
+        <field name="date_of_birth" eval="(DateTime.today() + relativedelta(years=-45, days=-15)).strftime('%Y-%m-%d')"/>
+        <field name="blood_type">a+</field>
+        <field name="marital_status">divorced</field>
+        <field name="national_id">28101011234567</field>
+        <field name="phone">+20 106 777 8899</field>
+        <field name="email">salma.demo@example.com</field>
+        <field name="allergy_ids" eval="[(4, ref('allergy_sulfa'))]"/>
+        <field name="chronic_disease_ids" eval="[(4, ref('chronic_diabetes')), (4, ref('chronic_ckd'))]"/>
+        <field name="insurance_company">Allianz</field>
+        <field name="insurance_number">INS-234567</field>
+        <field name="emergency_contact">Family contact</field>
+        <field name="emergency_phone">+20 106 777 8899</field>
+    </record>
+    <record id="patient_khadija" model="hospital.patient">
+        <field name="name">Khadija Ben Salem</field>
+        <field name="gender">female</field>
+        <field name="date_of_birth" eval="(DateTime.today() + relativedelta(years=-31, days=-217)).strftime('%Y-%m-%d')"/>
+        <field name="blood_type">o+</field>
+        <field name="marital_status">married</field>
+        <field name="national_id">1122334455</field>
+        <field name="phone">+966 54 222 1100</field>
+        <field name="email">khadija.demo@example.com</field>
+        <field name="insurance_company">Tawuniya</field>
+        <field name="insurance_number">INS-334455</field>
+        <field name="emergency_contact">Family contact</field>
+        <field name="emergency_phone">+966 54 222 1100</field>
+    </record>
+
+    <!-- Medicines -->
+    <record id="medicine_paracetamol" model="hospital.medicine">
+        <field name="name">Panadol</field>
+        <field name="generic_name">Paracetamol</field>
+        <field name="form">tablet</field>
+        <field name="default_dose">1 tablet</field>
+        <field name="route">oral</field>
+        <field name="strength">500 mg</field>
+    </record>
+    <record id="medicine_amoxicillin" model="hospital.medicine">
+        <field name="name">Augmentin</field>
+        <field name="generic_name">Amoxicillin / Clavulanic acid</field>
+        <field name="form">tablet</field>
+        <field name="default_dose">1 tablet</field>
+        <field name="route">oral</field>
+        <field name="strength">1 g</field>
+    </record>
+    <record id="medicine_ibuprofen" model="hospital.medicine">
+        <field name="name">Brufen</field>
+        <field name="generic_name">Ibuprofen</field>
+        <field name="form">tablet</field>
+        <field name="default_dose">1 tablet</field>
+        <field name="route">oral</field>
+        <field name="strength">400 mg</field>
+    </record>
+    <record id="medicine_omeprazole" model="hospital.medicine">
+        <field name="name">Losec</field>
+        <field name="generic_name">Omeprazole</field>
+        <field name="form">capsule</field>
+        <field name="default_dose">1 capsule</field>
+        <field name="route">oral</field>
+        <field name="strength">20 mg</field>
+    </record>
+    <record id="medicine_metformin" model="hospital.medicine">
+        <field name="name">Glucophage</field>
+        <field name="generic_name">Metformin</field>
+        <field name="form">tablet</field>
+        <field name="default_dose">1 tablet</field>
+        <field name="route">oral</field>
+        <field name="strength">500 mg</field>
+    </record>
+    <record id="medicine_amlodipine" model="hospital.medicine">
+        <field name="name">Norvasc</field>
+        <field name="generic_name">Amlodipine</field>
+        <field name="form">tablet</field>
+        <field name="default_dose">1 tablet</field>
+        <field name="route">oral</field>
+        <field name="strength">5 mg</field>
+    </record>
+    <record id="medicine_atorvastatin" model="hospital.medicine">
+        <field name="name">Lipitor</field>
+        <field name="generic_name">Atorvastatin</field>
+        <field name="form">tablet</field>
+        <field name="default_dose">1 tablet</field>
+        <field name="route">oral</field>
+        <field name="strength">20 mg</field>
+    </record>
+    <record id="medicine_salbutamol" model="hospital.medicine">
+        <field name="name">Ventolin</field>
+        <field name="generic_name">Salbutamol</field>
+        <field name="form">inhaler</field>
+        <field name="default_dose">2 puffs</field>
+        <field name="route">inhaled</field>
+        <field name="strength">100 mcg</field>
+    </record>
+    <record id="medicine_cetirizine" model="hospital.medicine">
+        <field name="name">Zyrtec</field>
+        <field name="generic_name">Cetirizine</field>
+        <field name="form">tablet</field>
+        <field name="default_dose">1 tablet</field>
+        <field name="route">oral</field>
+        <field name="strength">10 mg</field>
+    </record>
+    <record id="medicine_ceftriaxone" model="hospital.medicine">
+        <field name="name">Rocephin</field>
+        <field name="generic_name">Ceftriaxone</field>
+        <field name="form">injection</field>
+        <field name="default_dose">1 vial</field>
+        <field name="route">iv</field>
+        <field name="strength">1 g</field>
+    </record>
+    <record id="medicine_ors" model="hospital.medicine">
+        <field name="name">Rehydran</field>
+        <field name="generic_name">Oral rehydration salts</field>
+        <field name="form">sachet</field>
+        <field name="default_dose">1 sachet in 200 ml water</field>
+        <field name="route">oral</field>
+    </record>
+    <record id="medicine_paracetamol_syrup" model="hospital.medicine">
+        <field name="name">Panadol Baby</field>
+        <field name="generic_name">Paracetamol</field>
+        <field name="form">syrup</field>
+        <field name="default_dose">5 ml</field>
+        <field name="route">oral</field>
+        <field name="strength">120 mg/5 ml</field>
+    </record>
+
+    <!-- Lab tests -->
+    <record id="lab_test_hb" model="hospital.lab.test">
+        <field name="name">Hemoglobin</field>
+        <field name="code">HB</field>
+        <field name="category">hematology</field>
+        <field name="sample_type">blood</field>
+        <field name="unit">g/dL</field>
+        <field name="normal_min">12</field>
+        <field name="normal_max">17</field>
+    </record>
+    <record id="lab_test_wbc" model="hospital.lab.test">
+        <field name="name">White Blood Cells</field>
+        <field name="code">WBC</field>
+        <field name="category">hematology</field>
+        <field name="sample_type">blood</field>
+        <field name="unit">10^3/uL</field>
+        <field name="normal_min">4</field>
+        <field name="normal_max">11</field>
+    </record>
+    <record id="lab_test_plt" model="hospital.lab.test">
+        <field name="name">Platelets</field>
+        <field name="code">PLT</field>
+        <field name="category">hematology</field>
+        <field name="sample_type">blood</field>
+        <field name="unit">10^3/uL</field>
+        <field name="normal_min">150</field>
+        <field name="normal_max">450</field>
+    </record>
+    <record id="lab_test_fbg" model="hospital.lab.test">
+        <field name="name">Fasting Blood Glucose</field>
+        <field name="code">FBG</field>
+        <field name="category">biochemistry</field>
+        <field name="sample_type">blood</field>
+        <field name="unit">mg/dL</field>
+        <field name="normal_min">70</field>
+        <field name="normal_max">100</field>
+    </record>
+    <record id="lab_test_hba1c" model="hospital.lab.test">
+        <field name="name">HbA1c</field>
+        <field name="code">A1C</field>
+        <field name="category">biochemistry</field>
+        <field name="sample_type">blood</field>
+        <field name="unit">%</field>
+        <field name="normal_min">4</field>
+        <field name="normal_max">5.6</field>
+    </record>
+    <record id="lab_test_creat" model="hospital.lab.test">
+        <field name="name">Creatinine</field>
+        <field name="code">CREA</field>
+        <field name="category">biochemistry</field>
+        <field name="sample_type">blood</field>
+        <field name="unit">mg/dL</field>
+        <field name="normal_min">0.6</field>
+        <field name="normal_max">1.3</field>
+    </record>
+    <record id="lab_test_alt" model="hospital.lab.test">
+        <field name="name">ALT (SGPT)</field>
+        <field name="code">ALT</field>
+        <field name="category">biochemistry</field>
+        <field name="sample_type">blood</field>
+        <field name="unit">U/L</field>
+        <field name="normal_min">7</field>
+        <field name="normal_max">56</field>
+    </record>
+    <record id="lab_test_chol" model="hospital.lab.test">
+        <field name="name">Total Cholesterol</field>
+        <field name="code">CHOL</field>
+        <field name="category">biochemistry</field>
+        <field name="sample_type">blood</field>
+        <field name="unit">mg/dL</field>
+        <field name="normal_min">0</field>
+        <field name="normal_max">200</field>
+    </record>
+    <record id="lab_test_tsh" model="hospital.lab.test">
+        <field name="name">TSH</field>
+        <field name="code">TSH</field>
+        <field name="category">hormones</field>
+        <field name="sample_type">blood</field>
+        <field name="unit">mIU/L</field>
+        <field name="normal_min">0.4</field>
+        <field name="normal_max">4.0</field>
+    </record>
+    <record id="lab_test_crp" model="hospital.lab.test">
+        <field name="name">C-Reactive Protein</field>
+        <field name="code">CRP</field>
+        <field name="category">immunology</field>
+        <field name="sample_type">blood</field>
+        <field name="unit">mg/L</field>
+        <field name="normal_min">0</field>
+        <field name="normal_max">10</field>
+    </record>
+    <record id="lab_test_troponin" model="hospital.lab.test">
+        <field name="name">Troponin I</field>
+        <field name="code">TROP</field>
+        <field name="category">biochemistry</field>
+        <field name="sample_type">blood</field>
+        <field name="unit">ng/mL</field>
+        <field name="normal_min">0</field>
+        <field name="normal_max">0.04</field>
+    </record>
+    <record id="lab_test_urine" model="hospital.lab.test">
+        <field name="name">Urine Analysis</field>
+        <field name="code">UA</field>
+        <field name="category">urinalysis</field>
+        <field name="sample_type">urine</field>
+        <field name="normal_text">Normal</field>
+    </record>
+    <record id="lab_test_covid" model="hospital.lab.test">
+        <field name="name">COVID-19 Rapid Antigen</field>
+        <field name="code">COV</field>
+        <field name="category">microbiology</field>
+        <field name="sample_type">swab</field>
+        <field name="normal_text">Negative</field>
+    </record>
+
+    <!-- Wards and beds -->
+    <record id="ward_general" model="hospital.ward">
+        <field name="name">General Ward A</field>
+        <field name="code">GW-A</field>
+        <field name="ward_type">general</field>
+        <field name="department_id" ref="department_internal"/>
+        <field name="floor">1</field>
+    </record>
+    <record id="bed_general_1" model="hospital.bed">
+        <field name="name">GW-A-01</field>
+        <field name="ward_id" ref="ward_general"/>
+        <field name="sequence">1</field>
+    </record>
+    <record id="bed_general_2" model="hospital.bed">
+        <field name="name">GW-A-02</field>
+        <field name="ward_id" ref="ward_general"/>
+        <field name="sequence">2</field>
+    </record>
+    <record id="bed_general_3" model="hospital.bed">
+        <field name="name">GW-A-03</field>
+        <field name="ward_id" ref="ward_general"/>
+        <field name="sequence">3</field>
+    </record>
+    <record id="bed_general_4" model="hospital.bed">
+        <field name="name">GW-A-04</field>
+        <field name="ward_id" ref="ward_general"/>
+        <field name="sequence">4</field>
+    </record>
+    <record id="bed_general_5" model="hospital.bed">
+        <field name="name">GW-A-05</field>
+        <field name="ward_id" ref="ward_general"/>
+        <field name="sequence">5</field>
+    </record>
+    <record id="bed_general_6" model="hospital.bed">
+        <field name="name">GW-A-06</field>
+        <field name="ward_id" ref="ward_general"/>
+        <field name="sequence">6</field>
+    </record>
+    <record id="bed_general_7" model="hospital.bed">
+        <field name="name">GW-A-07</field>
+        <field name="ward_id" ref="ward_general"/>
+        <field name="sequence">7</field>
+    </record>
+    <record id="bed_general_8" model="hospital.bed">
+        <field name="name">GW-A-08</field>
+        <field name="ward_id" ref="ward_general"/>
+        <field name="sequence">8</field>
+        <field name="under_maintenance" eval="True"/>
+    </record>
+    <record id="ward_icu" model="hospital.ward">
+        <field name="name">Intensive Care Unit</field>
+        <field name="code">ICU</field>
+        <field name="ward_type">icu</field>
+        <field name="department_id" ref="department_cardiology"/>
+        <field name="floor">2</field>
+    </record>
+    <record id="bed_icu_1" model="hospital.bed">
+        <field name="name">ICU-01</field>
+        <field name="ward_id" ref="ward_icu"/>
+        <field name="sequence">1</field>
+    </record>
+    <record id="bed_icu_2" model="hospital.bed">
+        <field name="name">ICU-02</field>
+        <field name="ward_id" ref="ward_icu"/>
+        <field name="sequence">2</field>
+    </record>
+    <record id="bed_icu_3" model="hospital.bed">
+        <field name="name">ICU-03</field>
+        <field name="ward_id" ref="ward_icu"/>
+        <field name="sequence">3</field>
+    </record>
+    <record id="bed_icu_4" model="hospital.bed">
+        <field name="name">ICU-04</field>
+        <field name="ward_id" ref="ward_icu"/>
+        <field name="sequence">4</field>
+    </record>
+    <record id="ward_pediatric" model="hospital.ward">
+        <field name="name">Pediatric Ward</field>
+        <field name="code">PED-W</field>
+        <field name="ward_type">pediatric</field>
+        <field name="department_id" ref="department_pediatrics"/>
+        <field name="floor">3</field>
+    </record>
+    <record id="bed_pediatric_1" model="hospital.bed">
+        <field name="name">PED-W-01</field>
+        <field name="ward_id" ref="ward_pediatric"/>
+        <field name="sequence">1</field>
+    </record>
+    <record id="bed_pediatric_2" model="hospital.bed">
+        <field name="name">PED-W-02</field>
+        <field name="ward_id" ref="ward_pediatric"/>
+        <field name="sequence">2</field>
+    </record>
+    <record id="bed_pediatric_3" model="hospital.bed">
+        <field name="name">PED-W-03</field>
+        <field name="ward_id" ref="ward_pediatric"/>
+        <field name="sequence">3</field>
+    </record>
+    <record id="bed_pediatric_4" model="hospital.bed">
+        <field name="name">PED-W-04</field>
+        <field name="ward_id" ref="ward_pediatric"/>
+        <field name="sequence">4</field>
+    </record>
+    <record id="bed_pediatric_5" model="hospital.bed">
+        <field name="name">PED-W-05</field>
+        <field name="ward_id" ref="ward_pediatric"/>
+        <field name="sequence">5</field>
+    </record>
+    <record id="ward_maternity" model="hospital.ward">
+        <field name="name">Maternity Ward</field>
+        <field name="code">MAT</field>
+        <field name="ward_type">maternity</field>
+        <field name="department_id" ref="department_obgyn"/>
+        <field name="floor">3</field>
+    </record>
+    <record id="bed_maternity_1" model="hospital.bed">
+        <field name="name">MAT-01</field>
+        <field name="ward_id" ref="ward_maternity"/>
+        <field name="sequence">1</field>
+    </record>
+    <record id="bed_maternity_2" model="hospital.bed">
+        <field name="name">MAT-02</field>
+        <field name="ward_id" ref="ward_maternity"/>
+        <field name="sequence">2</field>
+    </record>
+    <record id="bed_maternity_3" model="hospital.bed">
+        <field name="name">MAT-03</field>
+        <field name="ward_id" ref="ward_maternity"/>
+        <field name="sequence">3</field>
+    </record>
+    <record id="bed_maternity_4" model="hospital.bed">
+        <field name="name">MAT-04</field>
+        <field name="ward_id" ref="ward_maternity"/>
+        <field name="sequence">4</field>
+    </record>
+    <record id="ward_private" model="hospital.ward">
+        <field name="name">Private Rooms</field>
+        <field name="code">PRV</field>
+        <field name="ward_type">private</field>
+        <field name="department_id" ref="department_internal"/>
+        <field name="floor">4</field>
+    </record>
+    <record id="bed_private_1" model="hospital.bed">
+        <field name="name">PRV-01</field>
+        <field name="ward_id" ref="ward_private"/>
+        <field name="sequence">1</field>
+    </record>
+    <record id="bed_private_2" model="hospital.bed">
+        <field name="name">PRV-02</field>
+        <field name="ward_id" ref="ward_private"/>
+        <field name="sequence">2</field>
+    </record>
+    <record id="bed_private_3" model="hospital.bed">
+        <field name="name">PRV-03</field>
+        <field name="ward_id" ref="ward_private"/>
+        <field name="sequence">3</field>
+    </record>
+    <record id="bed_private_4" model="hospital.bed">
+        <field name="name">PRV-04</field>
+        <field name="ward_id" ref="ward_private"/>
+        <field name="sequence">4</field>
+    </record>
+
+    <!-- Appointments: past, today and upcoming -->
+    <record id="appointment_a1" model="hospital.appointment">
+        <field name="patient_id" ref="patient_ahmed"/>
+        <field name="doctor_id" ref="doctor_marc"/>
+        <field name="start" eval="(DateTime.today() + relativedelta(days=-30)).replace(hour=7, minute=0, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="appointment_type">consultation</field>
+        <field name="reason">Fatigue and frequent urination</field>
+        <field name="state">done</field>
+        <field name="checkin_time" eval="(DateTime.today() + relativedelta(days=-30)).replace(hour=6, minute=40, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="consultation_start" eval="(DateTime.today() + relativedelta(days=-30)).replace(hour=7, minute=0, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="done_time" eval="(DateTime.today() + relativedelta(days=-30)).replace(hour=7, minute=20, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="chief_complaint">Polyuria, polydipsia and fatigue for 3 weeks.</field>
+        <field name="examination">Conscious, BMI 31. No foot ulcers.</field>
+        <field name="diagnosis">Uncontrolled type 2 diabetes mellitus.</field>
+        <field name="treatment_plan">Start metformin, diet counselling, HbA1c in 3 months.</field>
+        <field name="temperature">36.8</field>
+        <field name="bp_systolic">145</field>
+        <field name="bp_diastolic">92</field>
+        <field name="pulse">84</field>
+        <field name="spo2">98</field>
+        <field name="weight">96</field>
+        <field name="height">176</field>
+        <field name="prescription_line_ids" eval="[(0, 0, {'medicine_id': ref('medicine_metformin'), 'dose': '1 tablet', 'frequency': 'twice', 'duration_days': 30, 'instructions': 'After meals'}), (0, 0, {'medicine_id': ref('medicine_amlodipine'), 'dose': '1 tablet', 'frequency': 'once', 'duration_days': 30, 'instructions': 'In the morning'})]"/>
+        <field name="follow_up_date" eval="(DateTime.today() + relativedelta(days=0)).strftime('%Y-%m-%d')"/>
+    </record>
+    <record id="appointment_a2" model="hospital.appointment">
+        <field name="patient_id" ref="patient_hassan"/>
+        <field name="doctor_id" ref="doctor_sara"/>
+        <field name="start" eval="(DateTime.today() + relativedelta(days=-21)).replace(hour=8, minute=0, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="appointment_type">consultation</field>
+        <field name="reason">Chest pain on exertion</field>
+        <field name="state">done</field>
+        <field name="checkin_time" eval="(DateTime.today() + relativedelta(days=-21)).replace(hour=7, minute=40, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="consultation_start" eval="(DateTime.today() + relativedelta(days=-21)).replace(hour=8, minute=0, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="done_time" eval="(DateTime.today() + relativedelta(days=-21)).replace(hour=8, minute=20, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="chief_complaint">Retrosternal chest pain on climbing stairs, relieved by rest.</field>
+        <field name="examination">Normal heart sounds, no murmurs.</field>
+        <field name="diagnosis">Stable angina.</field>
+        <field name="treatment_plan">ECG, troponin, lipid profile. Start statin. Stress test.</field>
+        <field name="temperature">36.6</field>
+        <field name="bp_systolic">150</field>
+        <field name="bp_diastolic">95</field>
+        <field name="pulse">78</field>
+        <field name="spo2">97</field>
+        <field name="weight">82</field>
+        <field name="height">170</field>
+        <field name="prescription_line_ids" eval="[(0, 0, {'medicine_id': ref('medicine_atorvastatin'), 'dose': '1 tablet', 'frequency': 'bedtime', 'duration_days': 30, 'instructions': ''}), (0, 0, {'medicine_id': ref('medicine_amlodipine'), 'dose': '1 tablet', 'frequency': 'once', 'duration_days': 30, 'instructions': ''})]"/>
+        <field name="follow_up_date" eval="(DateTime.today() + relativedelta(days=9)).strftime('%Y-%m-%d')"/>
+    </record>
+    <record id="appointment_a3" model="hospital.appointment">
+        <field name="patient_id" ref="patient_youssef"/>
+        <field name="doctor_id" ref="doctor_omar"/>
+        <field name="start" eval="(DateTime.today() + relativedelta(days=-14)).replace(hour=9, minute=0, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="appointment_type">consultation</field>
+        <field name="reason">Wheezing and cough</field>
+        <field name="state">done</field>
+        <field name="checkin_time" eval="(DateTime.today() + relativedelta(days=-14)).replace(hour=8, minute=40, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="consultation_start" eval="(DateTime.today() + relativedelta(days=-14)).replace(hour=9, minute=0, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="done_time" eval="(DateTime.today() + relativedelta(days=-14)).replace(hour=9, minute=20, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="chief_complaint">Wheezing and night cough for 5 days.</field>
+        <field name="examination">Bilateral expiratory wheeze.</field>
+        <field name="diagnosis">Mild asthma exacerbation.</field>
+        <field name="treatment_plan">Salbutamol inhaler with spacer. Avoid dust.</field>
+        <field name="temperature">37.2</field>
+        <field name="pulse">102</field>
+        <field name="respiratory_rate">26</field>
+        <field name="spo2">95</field>
+        <field name="weight">23</field>
+        <field name="height">122</field>
+        <field name="prescription_line_ids" eval="[(0, 0, {'medicine_id': ref('medicine_salbutamol'), 'dose': '2 puffs', 'frequency': 'four', 'duration_days': 7, 'instructions': 'With spacer'}), (0, 0, {'medicine_id': ref('medicine_cetirizine'), 'dose': '5 mg', 'frequency': 'once', 'duration_days': 7, 'instructions': 'At night'})]"/>
+    </record>
+    <record id="appointment_a4" model="hospital.appointment">
+        <field name="patient_id" ref="patient_mariam"/>
+        <field name="doctor_id" ref="doctor_khaled"/>
+        <field name="start" eval="(DateTime.today() + relativedelta(days=-10)).replace(hour=10, minute=0, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="appointment_type">consultation</field>
+        <field name="reason">Knee pain after running</field>
+        <field name="state">done</field>
+        <field name="checkin_time" eval="(DateTime.today() + relativedelta(days=-10)).replace(hour=9, minute=40, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="consultation_start" eval="(DateTime.today() + relativedelta(days=-10)).replace(hour=10, minute=0, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="done_time" eval="(DateTime.today() + relativedelta(days=-10)).replace(hour=10, minute=20, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="chief_complaint">Right knee pain after running, no trauma.</field>
+        <field name="examination">Medial joint line tenderness, no effusion.</field>
+        <field name="diagnosis">Medial meniscus strain, right knee.</field>
+        <field name="treatment_plan">Rest, ice, NSAIDs, physiotherapy.</field>
+        <field name="temperature">36.7</field>
+        <field name="bp_systolic">118</field>
+        <field name="bp_diastolic">76</field>
+        <field name="pulse">70</field>
+        <field name="weight">61</field>
+        <field name="height">165</field>
+        <field name="prescription_line_ids" eval="[(0, 0, {'medicine_id': ref('medicine_ibuprofen'), 'dose': '1 tablet', 'frequency': 'three', 'duration_days': 5, 'instructions': 'After meals'}), (0, 0, {'medicine_id': ref('medicine_omeprazole'), 'dose': '1 capsule', 'frequency': 'once', 'duration_days': 5, 'instructions': 'Before breakfast'})]"/>
+    </record>
+    <record id="appointment_a5" model="hospital.appointment">
+        <field name="patient_id" ref="patient_fatima"/>
+        <field name="doctor_id" ref="doctor_mona"/>
+        <field name="start" eval="(DateTime.today() + relativedelta(days=-7)).replace(hour=7, minute=30, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="appointment_type">check_up</field>
+        <field name="reason">Pregnancy follow-up, 24 weeks</field>
+        <field name="state">done</field>
+        <field name="checkin_time" eval="(DateTime.today() + relativedelta(days=-7)).replace(hour=7, minute=10, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="consultation_start" eval="(DateTime.today() + relativedelta(days=-7)).replace(hour=7, minute=30, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="done_time" eval="(DateTime.today() + relativedelta(days=-7)).replace(hour=7, minute=50, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="chief_complaint">Routine antenatal visit.</field>
+        <field name="examination">Fundal height 24 cm, fetal heart 145 bpm.</field>
+        <field name="diagnosis">Normal pregnancy, 24 weeks.</field>
+        <field name="treatment_plan">Iron and folic acid. Glucose tolerance test next visit.</field>
+        <field name="temperature">36.9</field>
+        <field name="bp_systolic">112</field>
+        <field name="bp_diastolic">70</field>
+        <field name="pulse">88</field>
+        <field name="weight">68</field>
+        <field name="height">162</field>
+    </record>
+    <record id="appointment_a6" model="hospital.appointment">
+        <field name="patient_id" ref="patient_ahmed"/>
+        <field name="doctor_id" ref="doctor_marc"/>
+        <field name="start" eval="(DateTime.today() + relativedelta(days=-2)).replace(hour=7, minute=0, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="appointment_type">follow_up</field>
+        <field name="reason">Diabetes follow-up</field>
+        <field name="state">done</field>
+        <field name="checkin_time" eval="(DateTime.today() + relativedelta(days=-2)).replace(hour=6, minute=40, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="consultation_start" eval="(DateTime.today() + relativedelta(days=-2)).replace(hour=7, minute=0, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="done_time" eval="(DateTime.today() + relativedelta(days=-2)).replace(hour=7, minute=20, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="chief_complaint">Follow-up. Better thirst control.</field>
+        <field name="examination">No complaints.</field>
+        <field name="diagnosis">Type 2 diabetes, improving.</field>
+        <field name="treatment_plan">Continue metformin. Recheck HbA1c.</field>
+        <field name="temperature">36.7</field>
+        <field name="bp_systolic">132</field>
+        <field name="bp_diastolic">84</field>
+        <field name="pulse">76</field>
+        <field name="spo2">98</field>
+        <field name="weight">94</field>
+        <field name="height">176</field>
+        <field name="prescription_line_ids" eval="[(0, 0, {'medicine_id': ref('medicine_metformin'), 'dose': '1 tablet', 'frequency': 'twice', 'duration_days': 60, 'instructions': 'After meals'})]"/>
+        <field name="follow_up_date" eval="(DateTime.today() + relativedelta(days=28)).strftime('%Y-%m-%d')"/>
+    </record>
+    <record id="appointment_a7" model="hospital.appointment">
+        <field name="patient_id" ref="patient_salma"/>
+        <field name="doctor_id" ref="doctor_marc"/>
+        <field name="start" eval="(DateTime.today() + relativedelta(days=-5)).replace(hour=8, minute=0, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="appointment_type">follow_up</field>
+        <field name="reason">Kidney function follow-up</field>
+        <field name="state">no_show</field>
+    </record>
+    <record id="appointment_a8" model="hospital.appointment">
+        <field name="patient_id" ref="patient_nour"/>
+        <field name="doctor_id" ref="doctor_sara"/>
+        <field name="start" eval="(DateTime.today() + relativedelta(days=-3)).replace(hour=9, minute=0, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="appointment_type">consultation</field>
+        <field name="reason">Palpitations</field>
+        <field name="state">cancelled</field>
+    </record>
+    <record id="appointment_t1" model="hospital.appointment">
+        <field name="patient_id" ref="patient_salma"/>
+        <field name="doctor_id" ref="doctor_marc"/>
+        <field name="start" eval="(DateTime.today() + relativedelta(days=0)).replace(hour=6, minute=0, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="appointment_type">follow_up</field>
+        <field name="reason">Blood sugar control</field>
+        <field name="state">done</field>
+        <field name="checkin_time" eval="(DateTime.today() + relativedelta(days=0)).replace(hour=5, minute=40, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="consultation_start" eval="(DateTime.today() + relativedelta(days=0)).replace(hour=6, minute=0, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="done_time" eval="(DateTime.today() + relativedelta(days=0)).replace(hour=6, minute=20, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="chief_complaint">Blood sugar readings 180-220 mg/dL.</field>
+        <field name="examination">Mild ankle oedema.</field>
+        <field name="diagnosis">Type 2 diabetes with chronic kidney disease stage 3.</field>
+        <field name="treatment_plan">Adjust treatment, renal function tests.</field>
+        <field name="temperature">36.9</field>
+        <field name="bp_systolic">148</field>
+        <field name="bp_diastolic">90</field>
+        <field name="pulse">80</field>
+        <field name="spo2">97</field>
+        <field name="weight">79</field>
+        <field name="height">160</field>
+        <field name="prescription_line_ids" eval="[(0, 0, {'medicine_id': ref('medicine_metformin'), 'dose': '1 tablet', 'frequency': 'once', 'duration_days': 30, 'instructions': 'With dinner'})]"/>
+    </record>
+    <record id="appointment_t2" model="hospital.appointment">
+        <field name="patient_id" ref="patient_nour"/>
+        <field name="doctor_id" ref="doctor_marc"/>
+        <field name="start" eval="(DateTime.today() + relativedelta(days=0)).replace(hour=6, minute=30, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="appointment_type">consultation</field>
+        <field name="reason">Neck swelling</field>
+        <field name="state">in_consultation</field>
+        <field name="checkin_time" eval="(DateTime.today() + relativedelta(days=0)).replace(hour=6, minute=10, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="consultation_start" eval="(DateTime.today() + relativedelta(days=0)).replace(hour=6, minute=30, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+    </record>
+    <record id="appointment_t3" model="hospital.appointment">
+        <field name="patient_id" ref="patient_omar_p"/>
+        <field name="doctor_id" ref="doctor_marc"/>
+        <field name="start" eval="(DateTime.today() + relativedelta(days=0)).replace(hour=7, minute=0, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="appointment_type">consultation</field>
+        <field name="reason">Shortness of breath</field>
+        <field name="state">arrived</field>
+        <field name="priority">1</field>
+        <field name="checkin_time" eval="(DateTime.today() + relativedelta(days=0)).replace(hour=6, minute=40, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+    </record>
+    <record id="appointment_t4" model="hospital.appointment">
+        <field name="patient_id" ref="patient_khadija"/>
+        <field name="doctor_id" ref="doctor_mona"/>
+        <field name="start" eval="(DateTime.today() + relativedelta(days=0)).replace(hour=7, minute=0, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="appointment_type">check_up</field>
+        <field name="reason">Routine antenatal visit</field>
+        <field name="state">arrived</field>
+        <field name="checkin_time" eval="(DateTime.today() + relativedelta(days=0)).replace(hour=6, minute=40, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+    </record>
+    <record id="appointment_t5" model="hospital.appointment">
+        <field name="patient_id" ref="patient_layla"/>
+        <field name="doctor_id" ref="doctor_omar"/>
+        <field name="start" eval="(DateTime.today() + relativedelta(days=0)).replace(hour=7, minute=15, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="appointment_type">consultation</field>
+        <field name="reason">Fever for two days</field>
+        <field name="state">confirmed</field>
+    </record>
+    <record id="appointment_t6" model="hospital.appointment">
+        <field name="patient_id" ref="patient_mariam"/>
+        <field name="doctor_id" ref="doctor_khaled"/>
+        <field name="start" eval="(DateTime.today() + relativedelta(days=0)).replace(hour=8, minute=0, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="appointment_type">follow_up</field>
+        <field name="reason">Knee pain follow-up</field>
+        <field name="state">confirmed</field>
+    </record>
+    <record id="appointment_t7" model="hospital.appointment">
+        <field name="patient_id" ref="patient_hassan"/>
+        <field name="doctor_id" ref="doctor_sara"/>
+        <field name="start" eval="(DateTime.today() + relativedelta(days=0)).replace(hour=9, minute=0, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="appointment_type">follow_up</field>
+        <field name="reason">Cardiology follow-up</field>
+        <field name="state">confirmed</field>
+    </record>
+    <record id="appointment_t8" model="hospital.appointment">
+        <field name="patient_id" ref="patient_youssef"/>
+        <field name="doctor_id" ref="doctor_omar"/>
+        <field name="start" eval="(DateTime.today() + relativedelta(days=0)).replace(hour=10, minute=0, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="appointment_type">follow_up</field>
+        <field name="reason">Asthma control</field>
+        <field name="state">confirmed</field>
+    </record>
+    <record id="appointment_t9" model="hospital.appointment">
+        <field name="patient_id" ref="patient_ahmed"/>
+        <field name="doctor_id" ref="doctor_tarek"/>
+        <field name="start" eval="(DateTime.today() + relativedelta(days=0)).replace(hour=11, minute=0, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="appointment_type">emergency</field>
+        <field name="reason">Minor cut on the hand</field>
+        <field name="state">draft</field>
+        <field name="priority">1</field>
+    </record>
+    <record id="appointment_u1" model="hospital.appointment">
+        <field name="patient_id" ref="patient_fatima"/>
+        <field name="doctor_id" ref="doctor_mona"/>
+        <field name="start" eval="(DateTime.today() + relativedelta(days=3)).replace(hour=8, minute=0, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="appointment_type">check_up</field>
+        <field name="reason">Pregnancy follow-up, 28 weeks</field>
+        <field name="state">confirmed</field>
+    </record>
+    <record id="appointment_u2" model="hospital.appointment">
+        <field name="patient_id" ref="patient_nour"/>
+        <field name="doctor_id" ref="doctor_sara"/>
+        <field name="start" eval="(DateTime.today() + relativedelta(days=4)).replace(hour=9, minute=0, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="appointment_type">consultation</field>
+        <field name="reason">Palpitations</field>
+        <field name="state">draft</field>
+    </record>
+    <record id="appointment_u3" model="hospital.appointment">
+        <field name="patient_id" ref="patient_salma"/>
+        <field name="doctor_id" ref="doctor_marc"/>
+        <field name="start" eval="(DateTime.today() + relativedelta(days=7)).replace(hour=7, minute=0, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="appointment_type">follow_up</field>
+        <field name="reason">Kidney function follow-up</field>
+        <field name="state">confirmed</field>
+    </record>
+    <record id="appointment_u4" model="hospital.appointment">
+        <field name="patient_id" ref="patient_omar_p"/>
+        <field name="doctor_id" ref="doctor_marc"/>
+        <field name="start" eval="(DateTime.today() + relativedelta(days=10)).replace(hour=8, minute=0, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="appointment_type">follow_up</field>
+        <field name="reason">Asthma review</field>
+        <field name="state">draft</field>
+    </record>
+
+    <!-- Admissions -->
+    <record id="admission_ad1" model="hospital.admission">
+        <field name="patient_id" ref="patient_hassan"/>
+        <field name="doctor_id" ref="doctor_sara"/>
+        <field name="bed_id" ref="bed_icu_1"/>
+        <field name="ward_id" ref="ward_icu"/>
+        <field name="admission_date" eval="(DateTime.today() + relativedelta(days=-2)).replace(hour=8, minute=0, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="admission_type">emergency</field>
+        <field name="reason">Acute chest pain, raised troponin.</field>
+        <field name="state">admitted</field>
+        <field name="expected_discharge_date" eval="(DateTime.today() + relativedelta(days=3)).strftime('%Y-%m-%d')"/>
+        <field name="diagnosis">Acute chest pain, raised troponin.</field>
+    </record>
+    <record id="admission_ad2" model="hospital.admission">
+        <field name="patient_id" ref="patient_salma"/>
+        <field name="doctor_id" ref="doctor_marc"/>
+        <field name="bed_id" ref="bed_general_3"/>
+        <field name="ward_id" ref="ward_general"/>
+        <field name="admission_date" eval="(DateTime.today() + relativedelta(days=-1)).replace(hour=8, minute=0, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="admission_type">planned</field>
+        <field name="reason">Uncontrolled diabetes with kidney impairment.</field>
+        <field name="state">admitted</field>
+        <field name="expected_discharge_date" eval="(DateTime.today() + relativedelta(days=4)).strftime('%Y-%m-%d')"/>
+        <field name="diagnosis">Uncontrolled diabetes with kidney impairment.</field>
+    </record>
+    <record id="admission_ad3" model="hospital.admission">
+        <field name="patient_id" ref="patient_youssef"/>
+        <field name="doctor_id" ref="doctor_omar"/>
+        <field name="bed_id" ref="bed_pediatric_2"/>
+        <field name="ward_id" ref="ward_pediatric"/>
+        <field name="admission_date" eval="(DateTime.today() + relativedelta(days=0)).replace(hour=8, minute=0, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="admission_type">emergency</field>
+        <field name="reason">Severe asthma attack.</field>
+        <field name="state">admitted</field>
+        <field name="expected_discharge_date" eval="(DateTime.today() + relativedelta(days=5)).strftime('%Y-%m-%d')"/>
+        <field name="diagnosis">Severe asthma attack.</field>
+    </record>
+    <record id="admission_ad4" model="hospital.admission">
+        <field name="patient_id" ref="patient_khadija"/>
+        <field name="doctor_id" ref="doctor_mona"/>
+        <field name="bed_id" ref="bed_maternity_1"/>
+        <field name="ward_id" ref="ward_maternity"/>
+        <field name="admission_date" eval="(DateTime.today() + relativedelta(days=-6)).replace(hour=8, minute=0, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="admission_type">planned</field>
+        <field name="reason">Observation, high blood pressure in pregnancy.</field>
+        <field name="state">admitted</field>
+        <field name="expected_discharge_date" eval="(DateTime.today() + relativedelta(days=-1)).strftime('%Y-%m-%d')"/>
+        <field name="diagnosis">Observation, high blood pressure in pregnancy.</field>
+    </record>
+    <record id="admission_ad5" model="hospital.admission">
+        <field name="patient_id" ref="patient_ahmed"/>
+        <field name="doctor_id" ref="doctor_marc"/>
+        <field name="bed_id" ref="bed_private_1"/>
+        <field name="ward_id" ref="ward_private"/>
+        <field name="admission_date" eval="(DateTime.today() + relativedelta(days=-40)).replace(hour=8, minute=0, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="admission_type">emergency</field>
+        <field name="reason">Diabetic ketoacidosis.</field>
+        <field name="state">discharged</field>
+        <field name="expected_discharge_date" eval="(DateTime.today() + relativedelta(days=-35)).strftime('%Y-%m-%d')"/>
+        <field name="discharge_date" eval="(DateTime.today() + relativedelta(days=-36)).replace(hour=10, minute=0, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="discharge_condition">recovered</field>
+        <field name="diagnosis">Diabetic ketoacidosis, resolved.</field>
+        <field name="treatment_summary">IV fluids, insulin infusion, potassium replacement.</field>
+        <field name="discharge_summary">Admitted with DKA. Resolved in 48 hours. Switched to oral treatment.</field>
+        <field name="discharge_instructions">Check blood sugar twice a day. Follow-up in the clinic in one week.</field>
+    </record>
+    <record id="admission_ad6" model="hospital.admission">
+        <field name="patient_id" ref="patient_nour"/>
+        <field name="doctor_id" ref="doctor_khaled"/>
+        <field name="bed_id" ref="bed_general_5"/>
+        <field name="ward_id" ref="ward_general"/>
+        <field name="admission_date" eval="(DateTime.today() + relativedelta(days=2)).replace(hour=8, minute=0, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="admission_type">planned</field>
+        <field name="reason">Planned knee arthroscopy.</field>
+        <field name="state">draft</field>
+        <field name="expected_discharge_date" eval="(DateTime.today() + relativedelta(days=7)).strftime('%Y-%m-%d')"/>
+    </record>
+
+    <!-- Lab requests -->
+    <record id="lab_request_l1" model="hospital.lab.request">
+        <field name="patient_id" ref="patient_ahmed"/>
+        <field name="doctor_id" ref="doctor_marc"/>
+        <field name="request_date" eval="(DateTime.today() + relativedelta(days=-30)).replace(hour=7, minute=30, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="priority">0</field>
+        <field name="state">done</field>
+        <field name="result_line_ids" eval="[(0, 0, {'test_id': ref('lab_test_fbg'), 'result': '186'}), (0, 0, {'test_id': ref('lab_test_hba1c'), 'result': '8.9'}), (0, 0, {'test_id': ref('lab_test_creat'), 'result': '1.1'}), (0, 0, {'test_id': ref('lab_test_chol'), 'result': '232'})]"/>
+        <field name="appointment_id" ref="appointment_a1"/>
+        <field name="collected_date" eval="(DateTime.today() + relativedelta(days=-30)).replace(hour=8, minute=0, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="result_date" eval="(DateTime.today() + relativedelta(days=-30)).replace(hour=11, minute=0, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="technician_id" ref="base.user_admin"/>
+    </record>
+    <record id="lab_request_l2" model="hospital.lab.request">
+        <field name="patient_id" ref="patient_hassan"/>
+        <field name="doctor_id" ref="doctor_sara"/>
+        <field name="request_date" eval="(DateTime.today() + relativedelta(days=-21)).replace(hour=7, minute=30, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="priority">1</field>
+        <field name="state">done</field>
+        <field name="result_line_ids" eval="[(0, 0, {'test_id': ref('lab_test_troponin'), 'result': '0.02'}), (0, 0, {'test_id': ref('lab_test_chol'), 'result': '198'}), (0, 0, {'test_id': ref('lab_test_hb'), 'result': '13.8'})]"/>
+        <field name="appointment_id" ref="appointment_a2"/>
+        <field name="collected_date" eval="(DateTime.today() + relativedelta(days=-21)).replace(hour=8, minute=0, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="result_date" eval="(DateTime.today() + relativedelta(days=-21)).replace(hour=11, minute=0, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="technician_id" ref="base.user_admin"/>
+    </record>
+    <record id="lab_request_l3" model="hospital.lab.request">
+        <field name="patient_id" ref="patient_hassan"/>
+        <field name="doctor_id" ref="doctor_sara"/>
+        <field name="request_date" eval="(DateTime.today() + relativedelta(days=-2)).replace(hour=7, minute=30, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="priority">1</field>
+        <field name="state">done</field>
+        <field name="result_line_ids" eval="[(0, 0, {'test_id': ref('lab_test_troponin'), 'result': '0.38'}), (0, 0, {'test_id': ref('lab_test_crp'), 'result': '24'}), (0, 0, {'test_id': ref('lab_test_wbc'), 'result': '12.4'})]"/>
+        <field name="admission_id" ref="admission_ad1"/>
+        <field name="collected_date" eval="(DateTime.today() + relativedelta(days=-2)).replace(hour=8, minute=0, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="result_date" eval="(DateTime.today() + relativedelta(days=-2)).replace(hour=11, minute=0, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="technician_id" ref="base.user_admin"/>
+    </record>
+    <record id="lab_request_l4" model="hospital.lab.request">
+        <field name="patient_id" ref="patient_salma"/>
+        <field name="doctor_id" ref="doctor_marc"/>
+        <field name="request_date" eval="(DateTime.today() + relativedelta(days=0)).replace(hour=7, minute=30, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="priority">0</field>
+        <field name="state">collected</field>
+        <field name="result_line_ids" eval="[(0, 0, {'test_id': ref('lab_test_creat')}), (0, 0, {'test_id': ref('lab_test_hba1c')}), (0, 0, {'test_id': ref('lab_test_hb')})]"/>
+        <field name="appointment_id" ref="appointment_t1"/>
+        <field name="collected_date" eval="(DateTime.today() + relativedelta(days=0)).replace(hour=8, minute=0, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+    </record>
+    <record id="lab_request_l5" model="hospital.lab.request">
+        <field name="patient_id" ref="patient_youssef"/>
+        <field name="doctor_id" ref="doctor_omar"/>
+        <field name="request_date" eval="(DateTime.today() + relativedelta(days=0)).replace(hour=7, minute=30, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="priority">1</field>
+        <field name="state">requested</field>
+        <field name="result_line_ids" eval="[(0, 0, {'test_id': ref('lab_test_wbc')}), (0, 0, {'test_id': ref('lab_test_crp')})]"/>
+        <field name="admission_id" ref="admission_ad3"/>
+    </record>
+    <record id="lab_request_l6" model="hospital.lab.request">
+        <field name="patient_id" ref="patient_mariam"/>
+        <field name="doctor_id" ref="doctor_khaled"/>
+        <field name="request_date" eval="(DateTime.today() + relativedelta(days=-10)).replace(hour=7, minute=30, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="priority">0</field>
+        <field name="state">done</field>
+        <field name="result_line_ids" eval="[(0, 0, {'test_id': ref('lab_test_crp'), 'result': '3'}), (0, 0, {'test_id': ref('lab_test_urine'), 'result': 'Normal'})]"/>
+        <field name="appointment_id" ref="appointment_a4"/>
+        <field name="collected_date" eval="(DateTime.today() + relativedelta(days=-10)).replace(hour=8, minute=0, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="result_date" eval="(DateTime.today() + relativedelta(days=-10)).replace(hour=11, minute=0, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="technician_id" ref="base.user_admin"/>
+    </record>
+
+    <!-- Patient linked to the demo portal user (login: portal / password: portal) -->
+    <record id="patient_portal" model="hospital.patient">
+        <field name="name">Joel Willis</field>
+        <field name="partner_id" ref="base.partner_demo_portal"/>
+        <field name="gender">male</field>
+        <field name="date_of_birth" eval="(DateTime.today() + relativedelta(years=-38)).strftime('%Y-%m-%d')"/>
+        <field name="blood_type">a+</field>
+        <field name="allergy_ids" eval="[(4, ref('allergy_penicillin'))]"/>
+    </record>
+    <record id="appointment_portal_past" model="hospital.appointment">
+        <field name="patient_id" ref="patient_portal"/>
+        <field name="doctor_id" ref="doctor_marc"/>
+        <field name="start" eval="(DateTime.today() + relativedelta(days=-12)).replace(hour=12, minute=0, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="appointment_type">consultation</field>
+        <field name="reason">Sore throat and fever</field>
+        <field name="state">done</field>
+        <field name="diagnosis">Acute tonsillitis.</field>
+        <field name="temperature">38.4</field>
+        <field name="pulse">96</field>
+        <field name="follow_up_date" eval="(DateTime.today() + relativedelta(days=2)).strftime('%Y-%m-%d')"/>
+        <field name="prescription_line_ids" eval="[(0, 0, {'medicine_id': ref('medicine_paracetamol'), 'dose': '1 tablet', 'frequency': 'three', 'duration_days': 3, 'instructions': 'If fever'}), (0, 0, {'medicine_id': ref('medicine_cetirizine'), 'dose': '1 tablet', 'frequency': 'once', 'duration_days': 5, 'instructions': 'At night'})]"/>
+    </record>
+    <record id="lab_request_portal" model="hospital.lab.request">
+        <field name="patient_id" ref="patient_portal"/>
+        <field name="doctor_id" ref="doctor_marc"/>
+        <field name="appointment_id" ref="appointment_portal_past"/>
+        <field name="request_date" eval="(DateTime.today() + relativedelta(days=-12)).replace(hour=12, minute=30, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="state">done</field>
+        <field name="collected_date" eval="(DateTime.today() + relativedelta(days=-12)).replace(hour=13, minute=0, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="result_date" eval="(DateTime.today() + relativedelta(days=-12)).replace(hour=15, minute=0, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="technician_id" ref="base.user_admin"/>
+        <field name="result_line_ids" eval="[(0, 0, {'test_id': ref('lab_test_wbc'), 'result': '13.2'}), (0, 0, {'test_id': ref('lab_test_crp'), 'result': '18'}), (0, 0, {'test_id': ref('lab_test_hb'), 'result': '14.1'})]"/>
+    </record>
+    <record id="appointment_portal_next" model="hospital.appointment">
+        <field name="patient_id" ref="patient_portal"/>
+        <field name="doctor_id" ref="doctor_marc"/>
+        <field name="start" eval="(DateTime.today() + relativedelta(days=2)).replace(hour=12, minute=0, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="appointment_type">follow_up</field>
+        <field name="reason">Follow-up after tonsillitis</field>
+        <field name="state">confirmed</field>
+    </record>
+</odoo>

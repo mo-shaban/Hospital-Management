@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_prescription" model="ir.actions.report">
+        <field name="name">Prescription</field>
+        <field name="model">hospital.appointment</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">hospital_management.report_prescription</field>
+        <field name="report_file">hospital_management.report_prescription</field>
+        <field name="print_report_name">'Prescription - %s' % object.name.replace('/', '-')</field>
+        <field name="binding_model_id" ref="model_hospital_appointment"/>
+        <field name="binding_type">report</field>
+        <field name="groups_id" eval="[(4, ref('group_hospital_doctor'))]"/>
+    </record>
+
+    <record id="action_report_discharge" model="ir.actions.report">
+        <field name="name">Discharge Summary</field>
+        <field name="model">hospital.admission</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">hospital_management.report_discharge</field>
+        <field name="report_file">hospital_management.report_discharge</field>
+        <field name="print_report_name">'Discharge Summary - %s' % object.name.replace('/', '-')</field>
+        <field name="binding_model_id" ref="model_hospital_admission"/>
+        <field name="binding_type">report</field>
+        <field name="groups_id" eval="[(4, ref('group_hospital_doctor'))]"/>
+    </record>
+
+    <record id="action_report_lab" model="ir.actions.report">
+        <field name="name">Lab Results</field>
+        <field name="model">hospital.lab.request</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">hospital_management.report_lab</field>
+        <field name="report_file">hospital_management.report_lab</field>
+        <field name="print_report_name">'Lab Results - %s' % object.name.replace('/', '-')</field>
+        <field name="binding_model_id" ref="model_hospital_lab_request"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- Patient block shared by the three reports -->
+    <template id="report_patient_block">
+        <table class="table table-sm table-borderless mb-3">
+            <tr>
+                <td><strong>Patient:</strong> <span t-field="patient.name"/></td>
+                <td><strong>Patient ID:</strong> <span t-field="patient.ref"/></td>
+            </tr>
+            <tr>
+                <td>
+                    <strong>Age:</strong> <span t-out="patient.age_display or '-'"/>
+                    <t t-if="patient.gender"> · <span t-field="patient.gender"/></t>
+                </td>
+                <td><strong>Blood Type:</strong> <span t-if="patient.blood_type" t-field="patient.blood_type"/><span t-else="">-</span></td>
+            </tr>
+            <tr t-if="patient.allergy_ids">
+                <td colspan="2" class="text-danger"><strong>Allergies:</strong> <span t-out="', '.join(patient.allergy_ids.mapped('name'))"/></td>
+            </tr>
+        </table>
+    </template>
+
+    <template id="report_prescription">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Prescription <small class="text-muted" t-field="doc.name"/></h2>
+                        <p>
+                            <strong t-field="doc.doctor_id.name"/>
+                            <t t-if="doc.doctor_id.specialty_id"> · <span t-field="doc.doctor_id.specialty_id.name"/></t>
+                            <t t-if="doc.doctor_id.license_number"> · <span>License</span> <span t-field="doc.doctor_id.license_number"/></t>
+                            <br/>
+                            <span>Date:</span> <span t-field="doc.start" t-options="{'widget': 'date'}"/>
+                        </p>
+                        <t t-call="hospital_management.report_patient_block">
+                            <t t-set="patient" t-value="doc.patient_id"/>
+                        </t>
+                        <p t-if="doc.diagnosis"><strong>Diagnosis:</strong> <span t-field="doc.diagnosis"/></p>
+                        <h4 class="mt-3">Rx</h4>
+                        <table class="table table-sm o_main_table">
+                            <thead>
+                                <tr>
+                                    <th>Medicine</th>
+                                    <th>Dose</th>
+                                    <th>Frequency</th>
+                                    <th>Route</th>
+                                    <th class="text-end">Days</th>
+                                    <th class="ps-3">Instructions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="doc.prescription_line_ids.sorted('sequence')" t-as="line">
+                                    <td><strong t-field="line.medicine_id.display_name"/>
+                                        <div t-if="line.medicine_id.generic_name" class="text-muted small" t-field="line.medicine_id.generic_name"/></td>
+                                    <td><span t-field="line.dose"/></td>
+                                    <td><span t-field="line.frequency"/></td>
+                                    <td><span t-field="line.route"/></td>
+                                    <td class="text-end"><span t-field="line.duration_days"/></td>
+                                    <td class="ps-3"><span t-field="line.instructions"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p t-if="doc.follow_up_date"><strong>Next visit:</strong> <span t-field="doc.follow_up_date"/></p>
+                        <div class="row mt-5">
+                            <div class="col-6 offset-6 text-center">
+                                <div style="border-top: 1px solid #999; padding-top: 4px;">Doctor's Signature</div>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_discharge">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Discharge Summary <small class="text-muted" t-field="doc.name"/></h2>
+                        <t t-call="hospital_management.report_patient_block">
+                            <t t-set="patient" t-value="doc.patient_id"/>
+                        </t>
+                        <table class="table table-sm table-bordered">
+                            <tr>
+                                <td><strong>Attending Doctor</strong></td><td><span t-field="doc.doctor_id.name"/></td>
+                                <td><strong>Department</strong></td><td><span t-field="doc.department_id.name"/></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Admission Date</strong></td><td><span t-field="doc.admission_date"/></td>
+                                <td><strong>Discharge Date</strong></td><td><span t-field="doc.discharge_date"/></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Ward / Bed</strong></td><td><span t-field="doc.bed_id.display_name"/></td>
+                                <td><strong>Length of Stay (days)</strong></td><td><span t-field="doc.length_of_stay"/></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Admission Type</strong></td><td><span t-field="doc.admission_type"/></td>
+                                <td><strong>Condition at Discharge</strong></td><td><span t-field="doc.discharge_condition"/></td>
+                            </tr>
+                        </table>
+                        <t t-if="doc.reason"><h5>Reason for Admission</h5><p t-field="doc.reason"/></t>
+                        <t t-if="doc.diagnosis"><h5>Diagnosis</h5><p t-field="doc.diagnosis"/></t>
+                        <t t-if="doc.treatment_summary"><h5>Treatment Given</h5><p t-field="doc.treatment_summary"/></t>
+                        <t t-if="doc.discharge_summary"><h5>Discharge Summary</h5><p t-field="doc.discharge_summary"/></t>
+                        <t t-if="doc.discharge_instructions"><h5>Discharge Instructions</h5><p t-field="doc.discharge_instructions"/></t>
+                        <div class="row mt-5">
+                            <div class="col-6 offset-6 text-center">
+                                <div style="border-top: 1px solid #999; padding-top: 4px;">Doctor's Signature</div>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_lab">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Lab Results <small class="text-muted" t-field="doc.name"/></h2>
+                        <t t-call="hospital_management.report_patient_block">
+                            <t t-set="patient" t-value="doc.patient_id"/>
+                        </t>
+                        <p>
+                            <strong>Requested By:</strong> <span t-field="doc.doctor_id.name"/> ·
+                            <strong>Sample Collected On:</strong> <span t-field="doc.collected_date"/> ·
+                            <strong>Results On:</strong> <span t-field="doc.result_date"/>
+                        </p>
+                        <table class="table table-sm o_main_table">
+                            <thead>
+                                <tr>
+                                    <th>Test</th>
+                                    <th class="text-end">Result</th>
+                                    <th>Unit</th>
+                                    <th>Normal Range</th>
+                                    <th>Flag</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="doc.result_line_ids" t-as="line"
+                                    t-att-class="'text-danger fw-bold' if line.flag in ('low', 'high') else ''">
+                                    <td><span t-field="line.test_id.name"/></td>
+                                    <td class="text-end"><span t-field="line.result"/></td>
+                                    <td><span t-field="line.unit"/></td>
+                                    <td><span t-field="line.normal_range"/></td>
+                                    <td><span t-field="line.flag"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p t-if="doc.result_note"><strong>Lab Comment:</strong> <span t-field="doc.result_note"/></p>
+                        <p class="text-muted small">Validated by <span t-field="doc.technician_id.name"/></p>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

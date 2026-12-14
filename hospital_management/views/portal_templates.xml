@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="portal_my_home_hospital" name="Portal: Hospital entries" inherit_id="portal.portal_my_home" priority="30">
+        <xpath expr="//div[hasclass('o_portal_docs')]" position="inside">
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="icon" t-value="'/hospital_management/static/description/icon.png'"/>
+                <t t-set="title">Appointments</t>
+                <t t-set="url" t-value="'/my/appointments'"/>
+                <t t-set="text">Book a visit, follow your appointments and download your prescriptions</t>
+                <t t-set="placeholder_count" t-value="'hospital_appointment_count'"/>
+                <t t-set="config_card" t-value="True"/>
+            </t>
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="icon" t-value="'/hospital_management/static/description/icon_lab.png'"/>
+                <t t-set="title">Lab Results</t>
+                <t t-set="url" t-value="'/my/lab-results'"/>
+                <t t-set="text">Download the results of your lab tests</t>
+                <t t-set="placeholder_count" t-value="'hospital_lab_count'"/>
+            </t>
+        </xpath>
+    </template>
+
+    <template id="portal_breadcrumbs_hospital" name="Portal: Hospital breadcrumbs" inherit_id="portal.portal_breadcrumbs" priority="40">
+        <xpath expr="//ol[hasclass('o_portal_submenu')]" position="inside">
+            <li t-if="page_name == 'hospital_appointments'" class="breadcrumb-item active">Appointments</li>
+            <li t-if="page_name in ('hospital_appointment', 'hospital_booking')" class="breadcrumb-item"><a href="/my/appointments">Appointments</a></li>
+            <li t-if="page_name == 'hospital_appointment'" class="breadcrumb-item active" t-out="appointment.name"/>
+            <li t-if="page_name == 'hospital_booking'" class="breadcrumb-item active">Book an Appointment</li>
+            <li t-if="page_name == 'hospital_labs'" class="breadcrumb-item active">Lab Results</li>
+        </xpath>
+    </template>
+
+    <template id="portal_appointment_rows" name="Appointment rows">
+        <tr t-foreach="rows" t-as="appointment">
+            <td><a t-att-href="'/my/appointments/%s' % appointment.id" t-out="appointment.name"/></td>
+            <td><span t-field="appointment.start" t-options="{'widget': 'datetime', 'hide_seconds': True}"/></td>
+            <td><span t-field="appointment.doctor_id.name"/>
+                <div class="text-muted small" t-if="appointment.department_id" t-field="appointment.department_id.name"/></td>
+            <td class="text-end">
+                <span t-attf-class="badge #{'text-bg-success' if appointment.state == 'done' else 'text-bg-info' if appointment.state == 'confirmed' else 'text-bg-warning' if appointment.state == 'draft' else 'text-bg-light'}"
+                      t-field="appointment.state"/>
+            </td>
+        </tr>
+    </template>
+
+    <template id="portal_my_appointments" name="My Appointments">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+            <t t-call="portal.portal_searchbar">
+                <t t-set="title">Appointments</t>
+            </t>
+            <div class="d-flex align-items-center mt-3 mb-2">
+                <h4 class="mb-0 me-auto">Upcoming</h4>
+                <a href="/my/appointments/book" class="btn btn-primary"><i class="fa fa-plus me-1"/>Book an Appointment</a>
+            </div>
+            <div t-if="not upcoming" class="alert alert-info">You have no upcoming appointment.</div>
+            <t t-if="upcoming" t-call="portal.portal_table">
+                <thead><tr><th>Reference</th><th>Date</th><th>Doctor</th><th class="text-end">Status</th></tr></thead>
+                <tbody><t t-call="hospital_management.portal_appointment_rows"><t t-set="rows" t-value="upcoming"/></t></tbody>
+            </t>
+            <t t-if="past">
+                <h4 class="mt-4 mb-2">History</h4>
+                <t t-call="portal.portal_table">
+                    <thead><tr><th>Reference</th><th>Date</th><th>Doctor</th><th class="text-end">Status</th></tr></thead>
+                    <tbody><t t-call="hospital_management.portal_appointment_rows"><t t-set="rows" t-value="past"/></t></tbody>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <template id="portal_my_appointment" name="Appointment Detail">
+        <t t-call="portal.portal_layout">
+            <div t-if="booked" class="alert alert-success mt-3">
+                Your request has been sent. We will confirm the appointment shortly.
+            </div>
+            <div class="card mt-3">
+                <div class="card-header d-flex align-items-center">
+                    <h4 class="mb-0 me-auto"><t t-out="appointment.name"/></h4>
+                    <span class="badge text-bg-light fs-6" t-field="appointment.state"/>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <p class="mb-1"><strong>Date:</strong> <span t-field="appointment.start" t-options="{'widget': 'datetime', 'hide_seconds': True}"/></p>
+                            <p class="mb-1"><strong>Doctor:</strong> <span t-field="appointment.doctor_id.name"/></p>
+                            <p class="mb-1" t-if="appointment.department_id"><strong>Department:</strong> <span t-field="appointment.department_id.name"/></p>
+                        </div>
+                        <div class="col-md-6">
+                            <p class="mb-1" t-if="appointment.reason"><strong>Reason for Visit:</strong> <span t-field="appointment.reason"/></p>
+                            <p class="mb-1" t-if="appointment.follow_up_date"><strong>Next Visit:</strong> <span t-field="appointment.follow_up_date"/></p>
+                        </div>
+                    </div>
+                    <t t-if="appointment.state == 'done'">
+                        <t t-if="appointment.diagnosis">
+                            <h5>Diagnosis</h5>
+                            <p t-field="appointment.diagnosis"/>
+                        </t>
+                        <t t-if="appointment.prescription_line_ids">
+                            <div class="d-flex align-items-center mt-4 mb-2">
+                                <h5 class="mb-0 me-auto">Prescription</h5>
+                                <a class="btn btn-secondary btn-sm" t-att-href="'/my/appointments/%s/prescription' % appointment.id" target="_blank">
+                                    <i class="fa fa-download me-1"/>Download
+                                </a>
+                            </div>
+                            <table class="table table-sm">
+                                <thead><tr><th>Medicine</th><th>Dose</th><th>Frequency</th><th>Days</th><th>Instructions</th></tr></thead>
+                                <tbody>
+                                    <tr t-foreach="appointment.prescription_line_ids" t-as="line">
+                                        <td t-out="line.medicine_id.display_name"/>
+                                        <td t-out="line.dose"/>
+                                        <td><span t-field="line.frequency"/></td>
+                                        <td t-out="line.duration_days"/>
+                                        <td t-out="line.instructions"/>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </t>
+                        <t t-if="labs">
+                            <h5 class="mt-4">Lab Results</h5>
+                            <ul class="list-unstyled">
+                                <li t-foreach="labs" t-as="lab">
+                                    <i class="fa fa-flask me-1"/>
+                                    <a t-att-href="'/my/lab-results/%s/report' % lab.id" target="_blank" t-out="lab.name"/>
+                                    <span class="text-muted small">(<t t-out="', '.join(lab.result_line_ids.test_id.mapped('name'))"/>)</span>
+                                </li>
+                            </ul>
+                        </t>
+                    </t>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="portal_book_appointment" name="Book an Appointment">
+        <t t-call="portal.portal_layout">
+            <div class="row justify-content-center mt-3">
+                <div class="col-lg-8">
+                    <h3>Book an Appointment</h3>
+                    <p class="text-muted">Choose a doctor and a time. Our team will confirm your appointment by email.</p>
+                    <div t-if="error" class="alert alert-danger" role="alert" t-out="error"/>
+                    <form action="/my/appointments/book" method="post">
+                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                        <div class="mb-3">
+                            <label class="form-label" for="hm_doctor">Doctor</label>
+                            <select id="hm_doctor" name="doctor_id" class="form-select" required="required">
+                                <option value="">Choose a doctor...</option>
+                                <t t-foreach="doctors" t-as="doctor">
+                                    <option t-att-value="doctor.id" t-att-selected="str(doctor.id) == str(form.get('doctor_id'))">
+                                        <t t-out="doctor.name"/>
+                                        <t t-if="doctor.specialty_id"> - <t t-out="doctor.specialty_id.name"/></t>
+                                    </option>
+                                </t>
+                            </select>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-6 mb-3">
+                                <label class="form-label" for="hm_date">Date</label>
+                                <input id="hm_date" type="date" name="date" class="form-control" required="required"
+                                       t-att-min="min_date" t-att-value="form.get('date')"/>
+                            </div>
+                            <div class="col-sm-6 mb-3">
+                                <label class="form-label" for="hm_time">Time</label>
+                                <input id="hm_time" type="time" name="time" class="form-control" required="required"
+                                       step="900" t-att-value="form.get('time')"/>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="hm_reason">Reason for Visit</label>
+                            <input id="hm_reason" type="text" name="reason" class="form-control" maxlength="200"
+                                   t-att-value="form.get('reason')"/>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Send Request</button>
+                    </form>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="portal_my_lab_results" name="My Lab Results">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+            <t t-call="portal.portal_searchbar">
+                <t t-set="title">Lab Results</t>
+            </t>
+            <div t-if="not lab_requests" class="alert alert-info mt-3">You have no lab results yet.</div>
+            <t t-if="lab_requests" t-call="portal.portal_table">
+                <thead><tr><th>Reference</th><th>Date</th><th>Tests</th><th>Doctor</th><th class="text-end">Report</th></tr></thead>
+                <tbody>
+                    <tr t-foreach="lab_requests" t-as="lab">
+                        <td t-out="lab.name"/>
+                        <td><span t-field="lab.result_date" t-options="{'widget': 'date'}"/></td>
+                        <td t-out="', '.join(lab.result_line_ids.test_id.mapped('name'))"/>
+                        <td t-out="lab.doctor_id.name"/>
+                        <td class="text-end">
+                            <a class="btn btn-sm btn-secondary" t-att-href="'/my/lab-results/%s/report' % lab.id" target="_blank">
+                                <i class="fa fa-download me-1"/>Download
+                            </a>
+                        </td>
+                    </tr>
+                </tbody>
+            </t>
+        </t>
+    </template>
+</odoo>

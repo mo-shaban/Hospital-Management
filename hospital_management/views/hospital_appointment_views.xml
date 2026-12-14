@@ -1,0 +1,322 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_hospital_appointment_list" model="ir.ui.view">
+        <field name="name">hospital.appointment.list</field>
+        <field name="model">hospital.appointment</field>
+        <field name="arch" type="xml">
+            <list string="Appointments" sample="1"
+                  decoration-muted="state in ('cancelled', 'no_show')"
+                  decoration-bf="priority == '1'">
+                <field name="priority" widget="priority" optional="show" nolabel="1"/>
+                <field name="name"/>
+                <field name="start" options="{'show_seconds': false}"/>
+                <field name="patient_id"/>
+                <field name="doctor_id"/>
+                <field name="department_id" optional="show"/>
+                <field name="appointment_type" optional="show"/>
+                <field name="reason" optional="hide"/>
+                <field name="waiting_minutes" optional="hide"/>
+                <field name="fee" optional="hide" sum="Total"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="activity_ids" widget="list_activity" optional="hide"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'done'"
+                       decoration-info="state in ('confirmed', 'arrived')"
+                       decoration-warning="state in ('draft', 'in_consultation')"
+                       decoration-danger="state == 'no_show'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_hospital_appointment_form" model="ir.ui.view">
+        <field name="name">hospital.appointment.form</field>
+        <field name="model">hospital.appointment</field>
+        <field name="arch" type="xml">
+            <form string="Appointment">
+                <header>
+                    <button name="action_confirm" type="object" string="Confirm" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_check_in" type="object" string="Check In" class="btn-primary" invisible="state != 'confirmed'"/>
+                    <button name="action_check_in" type="object" string="Check In" invisible="state != 'draft'"/>
+                    <button name="action_start_consultation" type="object" string="Start Consultation" class="btn-primary"
+                            invisible="state not in ('confirmed', 'arrived')" groups="hospital_management.group_hospital_doctor"/>
+                    <button name="action_done" type="object" string="Finish" class="btn-primary"
+                            invisible="state not in ('arrived', 'in_consultation')" groups="hospital_management.group_hospital_doctor"/>
+                    <button name="action_print_prescription" type="object" string="Print Prescription"
+                            invisible="state != 'done'" groups="hospital_management.group_hospital_doctor"/>
+                    <button name="action_request_lab" type="object" string="Request Lab Test"
+                            invisible="state not in ('arrived', 'in_consultation', 'done')" groups="hospital_management.group_hospital_doctor"/>
+                    <button name="action_admit" type="object" string="Admit Patient"
+                            invisible="state not in ('in_consultation', 'done')" groups="hospital_management.group_hospital_doctor"/>
+                    <button name="action_create_follow_up" type="object" string="Book Follow-up" invisible="state != 'done'"/>
+                    <button name="action_no_show" type="object" string="No Show" invisible="state not in ('draft', 'confirmed')"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state not in ('draft', 'confirmed', 'arrived')"/>
+                    <button name="action_reset_draft" type="object" string="Reset to Requested" invisible="state not in ('cancelled', 'no_show')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,arrived,in_consultation,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_patient_history" type="object" class="oe_stat_button" icon="fa-history">
+                            <span>Patient History</span>
+                        </button>
+                        <button name="action_view_lab_requests" type="object" class="oe_stat_button" icon="fa-flask"
+                                groups="hospital_management.group_hospital_doctor,hospital_management.group_hospital_lab"
+                                invisible="not lab_request_count">
+                            <field name="lab_request_count" widget="statinfo" string="Lab Requests"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Cancelled" bg_color="text-bg-danger" invisible="state != 'cancelled'"/>
+                    <widget name="web_ribbon" title="No Show" bg_color="text-bg-warning" invisible="state != 'no_show'"/>
+                    <div class="oe_title">
+                        <h1 class="d-flex align-items-center">
+                            <field name="priority" widget="priority" class="me-3"/>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Patient">
+                            <field name="patient_id" readonly="state in ('done', 'cancelled', 'no_show')"/>
+                            <field name="patient_ref" invisible="not patient_id"/>
+                            <field name="patient_age" invisible="not patient_age"/>
+                            <field name="patient_gender" invisible="not patient_gender"/>
+                            <field name="patient_blood_type" invisible="not patient_blood_type"/>
+                            <field name="patient_phone" widget="phone" invisible="not patient_phone"/>
+                            <field name="patient_allergy_ids" widget="many2many_tags" options="{'color_field': 'color'}"
+                                   invisible="not patient_allergy_ids" class="text-danger"/>
+                            <field name="patient_chronic_disease_ids" widget="many2many_tags" options="{'color_field': 'color'}"
+                                   invisible="not patient_chronic_disease_ids"/>
+                        </group>
+                        <group string="Appointment">
+                            <field name="doctor_id" readonly="state in ('done', 'cancelled', 'no_show')"/>
+                            <field name="department_id" readonly="state in ('done', 'cancelled', 'no_show')"/>
+                            <field name="specialty_id" invisible="not specialty_id"/>
+                            <field name="start" readonly="state in ('done', 'cancelled', 'no_show')" options="{'show_seconds': false}"/>
+                            <field name="duration" widget="float_time" readonly="state in ('done', 'cancelled', 'no_show')"/>
+                            <field name="appointment_type"/>
+                            <field name="reason"/>
+                            <field name="fee"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="follow_up_date"/>
+                            <field name="follow_up_of_id" invisible="not follow_up_of_id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Vital Signs" name="vitals">
+                            <group>
+                                <group>
+                                    <field name="temperature"/>
+                                    <field name="bp_systolic"/>
+                                    <field name="bp_diastolic"/>
+                                    <field name="pulse"/>
+                                    <field name="respiratory_rate"/>
+                                    <field name="spo2"/>
+                                </group>
+                                <group>
+                                    <field name="weight"/>
+                                    <field name="height"/>
+                                    <field name="bmi" invisible="not bmi"/>
+                                    <field name="bmi_category" widget="badge" invisible="not bmi_category"
+                                           decoration-success="bmi_category == 'normal'"
+                                           decoration-warning="bmi_category in ('under', 'over')"
+                                           decoration-danger="bmi_category == 'obese'"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Consultation" name="consultation" groups="hospital_management.group_hospital_doctor">
+                            <group>
+                                <field name="chief_complaint" placeholder="What brings the patient today?"/>
+                                <field name="examination" placeholder="Findings of the physical examination"/>
+                                <field name="diagnosis"/>
+                                <field name="treatment_plan"/>
+                            </group>
+                        </page>
+                        <page string="Prescription" name="prescription" groups="hospital_management.group_hospital_doctor">
+                            <field name="prescription_line_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="medicine_id"/>
+                                    <field name="dose"/>
+                                    <field name="frequency"/>
+                                    <field name="route"/>
+                                    <field name="duration_days"/>
+                                    <field name="instructions"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Queue" name="queue">
+                            <group>
+                                <group>
+                                    <field name="checkin_time"/>
+                                    <field name="consultation_start"/>
+                                    <field name="done_time"/>
+                                </group>
+                                <group>
+                                    <field name="waiting_minutes"/>
+                                    <field name="stop"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_hospital_appointment_kanban" model="ir.ui.view">
+        <field name="name">hospital.appointment.kanban</field>
+        <field name="model">hospital.appointment</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" quick_create="false" group_create="false" group_delete="false"
+                    records_draggable="false" sample="1">
+                <field name="state"/>
+                <field name="checkin_time"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex">
+                            <field name="patient_id" class="fw-bold fs-5"/>
+                            <field name="priority" widget="priority" class="ms-auto"/>
+                        </div>
+                        <div class="d-flex align-items-center gap-1 text-muted">
+                            <i class="fa fa-clock-o" title="Time"/>
+                            <field name="start" options="{'show_seconds': false}"/>
+                            <span class="mx-1">·</span>
+                            <field name="appointment_type"/>
+                        </div>
+                        <div><i class="fa fa-user-md me-1" title="Doctor"/><field name="doctor_id"/></div>
+                        <field name="reason" class="small"/>
+                        <field name="patient_allergy_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                        <footer>
+                            <div t-if="record.state.raw_value == 'arrived' and record.checkin_time.raw_value"
+                                 class="d-flex align-items-center gap-1 small text-warning">
+                                <i class="fa fa-hourglass-half" title="Waiting since"/>
+                                <field name="checkin_time" options="{'show_seconds': false}"/>
+                            </div>
+                            <div class="ms-auto d-flex gap-1">
+                                <button t-if="record.state.raw_value == 'draft'" name="action_confirm" type="object" class="btn btn-sm btn-secondary">Confirm</button>
+                                <button t-if="record.state.raw_value == 'confirmed'" name="action_check_in" type="object" class="btn btn-sm btn-primary">Check In</button>
+                                <field name="activity_ids" widget="kanban_activity"/>
+                            </div>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_hospital_appointment_calendar" model="ir.ui.view">
+        <field name="name">hospital.appointment.calendar</field>
+        <field name="model">hospital.appointment</field>
+        <field name="arch" type="xml">
+            <calendar string="Appointments" date_start="start" date_stop="stop" color="doctor_id" mode="week"
+                      quick_create="0" event_open_popup="0">
+                <field name="patient_id"/>
+                <field name="doctor_id" filters="1"/>
+                <field name="appointment_type"/>
+                <field name="state"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="view_hospital_appointment_pivot" model="ir.ui.view">
+        <field name="name">hospital.appointment.pivot</field>
+        <field name="model">hospital.appointment</field>
+        <field name="arch" type="xml">
+            <pivot string="Appointment Analysis" sample="1">
+                <field name="department_id" type="row"/>
+                <field name="start" interval="month" type="col"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_hospital_appointment_graph" model="ir.ui.view">
+        <field name="name">hospital.appointment.graph</field>
+        <field name="model">hospital.appointment</field>
+        <field name="arch" type="xml">
+            <graph string="Appointment Analysis" type="bar" sample="1">
+                <field name="start" interval="week"/>
+                <field name="state"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_hospital_appointment_activity" model="ir.ui.view">
+        <field name="name">hospital.appointment.activity</field>
+        <field name="model">hospital.appointment</field>
+        <field name="arch" type="xml">
+            <activity string="Appointments">
+                <templates>
+                    <div t-name="activity-box">
+                        <div class="d-flex flex-column">
+                            <field name="patient_id" class="fw-bold"/>
+                            <field name="name" class="text-muted"/>
+                        </div>
+                    </div>
+                </templates>
+            </activity>
+        </field>
+    </record>
+
+    <record id="view_hospital_appointment_search" model="ir.ui.view">
+        <field name="name">hospital.appointment.search</field>
+        <field name="model">hospital.appointment</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="patient_id" filter_domain="['|', ('patient_id', 'ilike', self), ('name', 'ilike', self)]"/>
+                <field name="doctor_id"/>
+                <field name="department_id"/>
+                <field name="reason"/>
+                <filter name="filter_my" string="My Appointments" domain="[('doctor_id.user_id', '=', uid)]"/>
+                <separator/>
+                <filter name="filter_today" string="Today"
+                        domain="[('start', '&gt;=', datetime.datetime.combine(context_today(), datetime.time(0, 0, 0)).to_utc().strftime('%Y-%m-%d %H:%M:%S')),
+                                 ('start', '&lt;', datetime.datetime.combine(context_today() + relativedelta(days=1), datetime.time(0, 0, 0)).to_utc().strftime('%Y-%m-%d %H:%M:%S'))]"/>
+                <filter name="filter_upcoming" string="Upcoming"
+                        domain="[('start', '&gt;=', datetime.datetime.combine(context_today(), datetime.time(0, 0, 0)).to_utc().strftime('%Y-%m-%d %H:%M:%S'))]"/>
+                <filter name="filter_start" string="Date" date="start"/>
+                <separator/>
+                <filter name="filter_draft" string="Requested" domain="[('state', '=', 'draft')]"/>
+                <filter name="filter_confirmed" string="Confirmed" domain="[('state', '=', 'confirmed')]"/>
+                <filter name="filter_waiting" string="Waiting Room" domain="[('state', '=', 'arrived')]"/>
+                <filter name="filter_done" string="Done" domain="[('state', '=', 'done')]"/>
+                <filter name="filter_active" string="Not Cancelled" domain="[('state', 'not in', ('cancelled', 'no_show'))]"/>
+                <separator/>
+                <filter name="filter_urgent" string="Urgent" domain="[('priority', '=', '1')]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_doctor" string="Doctor" context="{'group_by': 'doctor_id'}"/>
+                    <filter name="group_department" string="Department" context="{'group_by': 'department_id'}"/>
+                    <filter name="group_type" string="Type" context="{'group_by': 'appointment_type'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_day" string="Day" context="{'group_by': 'start:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_hospital_appointment" model="ir.actions.act_window">
+        <field name="name">Appointments</field>
+        <field name="res_model">hospital.appointment</field>
+        <field name="view_mode">list,calendar,kanban,form,pivot,graph,activity</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Book the first appointment</p>
+            <p>Double bookings of a doctor or a patient are blocked automatically.</p>
+        </field>
+    </record>
+
+    <record id="action_hospital_waiting_room" model="ir.actions.act_window">
+        <field name="name">Waiting Room</field>
+        <field name="res_model">hospital.appointment</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="context">{'search_default_filter_today': 1, 'search_default_filter_active': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No appointment today</p>
+            <p>Today's patients move from Confirmed to Checked In, In Consultation and Done.</p>
+        </field>
+    </record>
+
+    <record id="action_hospital_appointment_analysis" model="ir.actions.act_window">
+        <field name="name">Appointment Analysis</field>
+        <field name="res_model">hospital.appointment</field>
+        <field name="view_mode">graph,pivot,list</field>
+        <field name="context">{'search_default_filter_active': 1}</field>
+    </record>
+</odoo>

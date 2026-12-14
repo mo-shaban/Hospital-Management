@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="hospital_management.HospitalDashboard">
+        <div class="o_action o_hospital_dashboard h-100 overflow-auto bg-view">
+            <div class="container-fluid py-3 px-lg-4" t-if="state.data">
+                <div class="d-flex align-items-center mb-3 gap-2 flex-wrap">
+                    <h2 class="mb-0 me-auto">Hospital Dashboard</h2>
+                    <button class="btn btn-primary" t-on-click="() => this.openAction('hospital_management.action_hospital_waiting_room')">Waiting Room</button>
+                    <button class="btn btn-secondary" t-on-click="() => this.openAction('hospital_management.action_hospital_patient')">Patients</button>
+                    <button class="btn btn-secondary" t-if="state.data.beds_total !== undefined"
+                            t-on-click="() => this.openAction('hospital_management.action_hospital_bed_board')">Bed Board</button>
+                    <button class="btn btn-link" title="Refresh" t-on-click="() => this.load()"><i class="fa fa-refresh"/></button>
+                </div>
+
+                <div class="o_hm_kpis mb-4">
+                    <t t-foreach="kpis" t-as="kpi" t-key="kpi.key">
+                        <button class="o_hm_kpi card text-start" t-att-class="{ 'o_hm_warn': kpi.warn, 'o_hm_static': !kpi.open }"
+                                t-on-click="() => kpi.open and kpi.open()">
+                            <div class="card-body d-flex align-items-center gap-3">
+                                <i t-attf-class="fa {{ kpi.icon }} fa-2x o_hm_kpi_icon"/>
+                                <div>
+                                    <div class="o_hm_kpi_value" t-esc="kpi.value"/>
+                                    <div class="text-muted small" t-esc="kpi.label"/>
+                                </div>
+                            </div>
+                        </button>
+                    </t>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-xl-5">
+                        <div class="card h-100">
+                            <div class="card-header fw-bold d-flex">
+                                <span class="me-auto">Today's Schedule</span>
+                                <span class="text-muted fw-normal small">
+                                    <t t-esc="state.data.kpi.done"/> done · <t t-esc="state.data.kpi.in_consultation"/> in consultation
+                                </span>
+                            </div>
+                            <ul class="list-group list-group-flush">
+                                <li t-if="!state.data.schedule.length" class="list-group-item text-muted">No appointment today.</li>
+                                <t t-foreach="state.data.schedule" t-as="appt" t-key="appt.id">
+                                    <li class="list-group-item d-flex align-items-center gap-2 o_hm_clickable"
+                                        t-on-click="() => this.openRecord('hospital.appointment', appt.id)">
+                                        <strong class="o_hm_time" t-esc="fmtTime(appt.start)"/>
+                                        <div class="me-auto">
+                                            <i t-if="appt.urgent" class="fa fa-exclamation-circle text-danger me-1" title="Urgent"/>
+                                            <span t-esc="appt.patient"/>
+                                            <div class="text-muted small" t-esc="appt.doctor"/>
+                                        </div>
+                                        <span t-attf-class="badge {{ stateClass(appt.state) }}" t-esc="appt.state_label"/>
+                                    </li>
+                                </t>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-xl-7">
+                        <div class="row g-3">
+                            <div class="col-12" t-if="state.data.wards.length">
+                                <div class="card">
+                                    <div class="card-header fw-bold">Bed Occupancy</div>
+                                    <div class="card-body">
+                                        <t t-foreach="state.data.wards" t-as="ward" t-key="ward.id">
+                                            <div class="o_hm_bar_row" t-on-click="() => this.openWard(ward)">
+                                                <span class="o_hm_bar_label" t-esc="ward.name"/>
+                                                <div class="o_hm_bar_track">
+                                                    <div class="o_hm_bar" t-att-class="{ 'o_hm_bar_full': ward.rate >= 90, 'o_hm_bar_high': ward.rate >= 70 and ward.rate &lt; 90 }"
+                                                         t-attf-style="width: {{ ward.rate }}%"/>
+                                                </div>
+                                                <span class="o_hm_bar_count"><t t-esc="ward.occupied"/>/<t t-esc="ward.total"/></span>
+                                            </div>
+                                        </t>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="card">
+                                    <div class="card-header fw-bold">Appointments this Month by Department</div>
+                                    <div class="card-body">
+                                        <div t-if="!state.data.departments.length" class="text-muted">No appointment this month.</div>
+                                        <t t-foreach="state.data.departments" t-as="dep" t-key="dep_index">
+                                            <div class="o_hm_bar_row" t-on-click="() => this.openDepartment(dep)">
+                                                <span class="o_hm_bar_label" t-esc="dep.name"/>
+                                                <div class="o_hm_bar_track">
+                                                    <div class="o_hm_bar o_hm_bar_dep" t-attf-style="width: {{ 100 * dep.count / maxDepartment }}%"/>
+                                                </div>
+                                                <span class="o_hm_bar_count" t-esc="dep.count"/>
+                                            </div>
+                                        </t>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

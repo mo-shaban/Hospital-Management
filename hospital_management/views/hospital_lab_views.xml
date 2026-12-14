@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Lab test catalog -->
+    <record id="view_hospital_lab_test_list" model="ir.ui.view">
+        <field name="name">hospital.lab.test.list</field>
+        <field name="model">hospital.lab.test</field>
+        <field name="arch" type="xml">
+            <list string="Lab Tests" editable="bottom">
+                <field name="code" optional="show"/>
+                <field name="name"/>
+                <field name="category"/>
+                <field name="sample_type"/>
+                <field name="unit"/>
+                <field name="normal_min"/>
+                <field name="normal_max"/>
+                <field name="normal_text" optional="show"/>
+                <field name="active" widget="boolean_toggle" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_hospital_lab_test_search" model="ir.ui.view">
+        <field name="name">hospital.lab.test.search</field>
+        <field name="model">hospital.lab.test</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" filter_domain="['|', ('name', 'ilike', self), ('code', 'ilike', self)]"/>
+                <filter name="filter_archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_category" string="Category" context="{'group_by': 'category'}"/>
+                    <filter name="group_sample" string="Sample" context="{'group_by': 'sample_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_hospital_lab_test" model="ir.actions.act_window">
+        <field name="name">Lab Tests</field>
+        <field name="res_model">hospital.lab.test</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'search_default_group_category': 1}</field>
+    </record>
+
+    <!-- Lab requests -->
+    <record id="view_hospital_lab_request_list" model="ir.ui.view">
+        <field name="name">hospital.lab.request.list</field>
+        <field name="model">hospital.lab.request</field>
+        <field name="arch" type="xml">
+            <list string="Lab Requests" sample="1" decoration-bf="priority == '1'"
+                  decoration-danger="state == 'done' and abnormal_count &gt; 0">
+                <field name="priority" widget="priority" nolabel="1" optional="show"/>
+                <field name="name"/>
+                <field name="request_date"/>
+                <field name="patient_id"/>
+                <field name="doctor_id"/>
+                <field name="test_count"/>
+                <field name="abnormal_count" optional="show"/>
+                <field name="result_date" optional="hide"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'requested'"
+                       decoration-warning="state == 'collected'"
+                       decoration-success="state == 'done'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_hospital_lab_request_form" model="ir.ui.view">
+        <field name="name">hospital.lab.request.form</field>
+        <field name="model">hospital.lab.request</field>
+        <field name="arch" type="xml">
+            <form string="Lab Request">
+                <header>
+                    <button name="action_collect" type="object" string="Sample Collected" class="btn-primary"
+                            invisible="state != 'requested'" groups="hospital_management.group_hospital_lab"/>
+                    <button name="action_validate" type="object" string="Validate Results" class="btn-primary"
+                            invisible="state not in ('requested', 'collected')" groups="hospital_management.group_hospital_lab"/>
+                    <button name="action_print" type="object" string="Print Results" invisible="state != 'done'"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state not in ('requested', 'collected')"/>
+                    <button name="action_reset" type="object" string="Reopen" invisible="state != 'cancelled'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="requested,collected,done"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Abnormal" bg_color="text-bg-danger" invisible="state != 'done' or not abnormal_count"/>
+                    <div class="oe_title">
+                        <h1 class="d-flex align-items-center">
+                            <field name="priority" widget="priority" class="me-3"/>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="patient_id" readonly="state != 'requested'"/>
+                            <field name="doctor_id" readonly="state != 'requested'"/>
+                            <field name="appointment_id" domain="[('patient_id', '=', patient_id)]" invisible="not appointment_id and admission_id"/>
+                            <field name="admission_id" domain="[('patient_id', '=', patient_id)]" invisible="not admission_id and appointment_id"/>
+                        </group>
+                        <group>
+                            <field name="request_date"/>
+                            <field name="collected_date" invisible="not collected_date"/>
+                            <field name="result_date" invisible="not result_date"/>
+                            <field name="technician_id" invisible="not technician_id"/>
+                        </group>
+                    </group>
+                    <field name="clinical_note" placeholder="Clinical information for the laboratory..."/>
+                    <field name="result_line_ids" readonly="state in ('done', 'cancelled')">
+                        <list editable="bottom" decoration-danger="flag in ('low', 'high')">
+                            <field name="sequence" widget="handle"/>
+                            <field name="test_id"/>
+                            <field name="result"/>
+                            <field name="unit"/>
+                            <field name="normal_range"/>
+                            <field name="flag" widget="badge"
+                                   decoration-success="flag == 'normal'"
+                                   decoration-danger="flag in ('low', 'high')"/>
+                        </list>
+                    </field>
+                    <field name="result_note" placeholder="Comment of the laboratory..."/>
+                    <field name="abnormal_count" invisible="1"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_hospital_lab_request_kanban" model="ir.ui.view">
+        <field name="name">hospital.lab.request.kanban</field>
+        <field name="model">hospital.lab.request</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" quick_create="false" group_create="false" records_draggable="false" sample="1">
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex">
+                            <field name="patient_id" class="fw-bold"/>
+                            <field name="priority" widget="priority" class="ms-auto"/>
+                        </div>
+                        <field name="name" class="text-muted"/>
+                        <div><i class="fa fa-user-md me-1" title="Doctor"/><field name="doctor_id"/></div>
+                        <footer>
+                            <span><field name="test_count"/> tests</span>
+                            <span t-if="record.abnormal_count.raw_value" class="badge text-bg-danger ms-2">
+                                <field name="abnormal_count"/> abnormal
+                            </span>
+                            <field name="activity_ids" widget="kanban_activity" class="ms-auto"/>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_hospital_lab_request_search" model="ir.ui.view">
+        <field name="name">hospital.lab.request.search</field>
+        <field name="model">hospital.lab.request</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="patient_id" filter_domain="['|', ('patient_id', 'ilike', self), ('name', 'ilike', self)]"/>
+                <field name="doctor_id"/>
+                <field name="result_line_ids" string="Test" filter_domain="[('result_line_ids.test_id', 'ilike', self)]"/>
+                <filter name="filter_my" string="My Requests" domain="[('doctor_id.user_id', '=', uid)]"/>
+                <separator/>
+                <filter name="filter_open" string="To Process" domain="[('state', 'in', ('requested', 'collected'))]"/>
+                <filter name="filter_done" string="Results Ready" domain="[('state', '=', 'done')]"/>
+                <filter name="filter_abnormal" string="Abnormal" domain="[('abnormal_count', '&gt;', 0)]"/>
+                <filter name="filter_urgent" string="Urgent" domain="[('priority', '=', '1')]"/>
+                <separator/>
+                <filter name="filter_date" string="Request Date" date="request_date"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_doctor" string="Doctor" context="{'group_by': 'doctor_id'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_hospital_lab_request" model="ir.actions.act_window">
+        <field name="name">Lab Requests</field>
+        <field name="res_model">hospital.lab.request</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No lab request yet</p>
+            <p>Doctors request tests from an appointment or an admission; results outside the normal range are flagged.</p>
+        </field>
+    </record>
+</odoo>
